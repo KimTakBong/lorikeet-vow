@@ -147,8 +147,59 @@
     document.body.appendChild(nav);
   }
 
+  // Musik latar YouTube: API dimuat di awal, play HANYA setelah tamu klik
+  // Buka Undangan (autoplay policy). ID divalidasi ulang — data dari URL.
+  const musikId = parseYouTubeId(d.musik);
+  let ytPlayer = null, undanganDibuka = false;
+  if (musikId) {
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <div id="yt-player" aria-hidden="true"></div>
+      <button class="musik-btn" id="musik-btn" type="button" hidden
+              aria-pressed="false" aria-label="Putar musik latar">
+        <span class="musik-disc" aria-hidden="true">
+          <svg class="ic-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </span>
+        <span class="musik-label">Musik<small>via YouTube</small></span>
+      </button>`;
+    document.body.appendChild(wrap);
+    const btn = document.getElementById("musik-btn");
+    const setMain = (main) => {
+      btn.classList.toggle("playing", main);
+      btn.setAttribute("aria-pressed", main ? "true" : "false");
+      btn.setAttribute("aria-label", main ? "Jeda musik latar" : "Putar musik latar");
+    };
+    window.onYouTubeIframeAPIReady = () => {
+      ytPlayer = new YT.Player("yt-player", {
+        width: 200, height: 200, host: "https://www.youtube-nocookie.com", videoId: musikId,
+        playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: musikId, playsinline: 1, rel: 0, origin: location.origin },
+        events: {
+          onReady: (e) => {
+            e.target.setVolume(60);
+            if (undanganDibuka) e.target.playVideo();
+          },
+          onStateChange: (e) => setMain(e.data === 1),
+          // Video diblokir embed/pemilik: undangan tetap jalan, tombol hilang.
+          onError: (e) => { console.warn("YT musik error", e.data); btn.hidden = true; ytPlayer = null; },
+        },
+      });
+      btn.hidden = false;
+    };
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    api.onerror = () => { btn.hidden = true; };
+    document.head.appendChild(api);
+    btn.addEventListener("click", () => {
+      if (!ytPlayer) return;
+      ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+    });
+  }
+
   // Cover: kunci scroll sampai dibuka.
   document.getElementById("buka").addEventListener("click", () => {
+    undanganDibuka = true;
+    ytPlayer?.playVideo?.();
     document.body.classList.remove("locked");
     document.getElementById("cover").classList.add("opened");
     window.scrollTo({ top: innerHeight * 0.92, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });

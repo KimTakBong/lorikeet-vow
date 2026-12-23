@@ -17,6 +17,34 @@ const TEMPLATES = [
 ];
 const TEMPLATE_IDS = TEMPLATES.map((t) => t[0]);
 
+// Preset musik: video ID YouTube terverifikasi oEmbed 200 (bisa di-embed)
+// 2026-12-24. Yang disimpan di data undangan cuma ID 11 char ini.
+const MUSIK_PRESETS = [
+  ["2Vv-BfVoq4g", "Perfect — Ed Sheeran"],
+  ["rtOvBOTyX00", "A Thousand Years — Christina Perri"],
+  ["450p7goxZqg", "All of Me — John Legend"],
+  ["viW0M5R2BLo", "Akad — Payung Teduh"],
+  ["vGJTaP6anOU", "Can't Help Falling in Love — Elvis Presley"],
+  ["7maJOI3QMu0", "River Flows in You — Yiruma (piano)"],
+];
+
+// Ambil video ID dari link YouTube (watch/youtu.be/shorts/embed/live/music)
+// atau ID mentah. Selain itu null — jangan tebak-tebak.
+function parseYouTubeId(input) {
+  const s = String(input || "").trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  let u;
+  try { u = new URL(s); } catch (e) { return null; }
+  const host = u.hostname.replace(/^(www|m)\./, "");
+  let id = "";
+  if (host === "youtu.be") id = u.pathname.split("/")[1] || "";
+  else if (host === "youtube.com" || host === "music.youtube.com") {
+    if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+    else id = (u.pathname.match(/^\/(shorts|embed|live)\/([^/]+)/) || [])[2] || "";
+  } else return null;
+  return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+
 const DEMO = {
   template: "editorial",
   pria: "Raka Pradana", priaPanggilan: "Raka",
@@ -32,6 +60,7 @@ const DEMO = {
   resepsiAlamat: "Jl. Melati Raya No. 10, Jakarta Selatan", resepsiMaps: "",
   bank: "BCA", rekening: "1234567890", atasNama: "Raka Pradana",
   waRsvp: "",
+  musik: "2Vv-BfVoq4g",
 };
 
 function encodeData(obj) {
@@ -58,4 +87,4 @@ function inviteUrl(base, data, penerima) {
   return `${base}undangan.html#d=${encodeData(data)}&to=${encodeURIComponent(penerima || "")}`;
 }
 
-if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, encodeData, decodeData, esc, inviteUrl };
+if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, encodeData, decodeData, esc, inviteUrl };

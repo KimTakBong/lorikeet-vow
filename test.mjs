@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { createRequire } from "node:module";
-const { DEMO, TEMPLATES, TEMPLATE_IDS, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
+const { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
 
 // Encode-decode bolak-balik, termasuk karakter Indonesia & emoji.
 const data = { ...DEMO, pria: "Raka éè & Sinta 💍", kutipan: "kasih <sayang> \"selamanya\"" };
@@ -29,4 +29,22 @@ for (const id of TEMPLATE_IDS) {
   assert.ok(appCss.includes(`.sw-${id}`), `swatch builder hilang: ${id}`);
   assert.ok(TEMPLATES.find((t) => t[0] === id)[1].length > 2, `nama template kosong: ${id}`);
 }
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template terdaftar`);
+// Musik: parse ID dari semua bentuk link YouTube, tolak yang bukan.
+assert.equal(parseYouTubeId("https://www.youtube.com/watch?v=2Vv-BfVoq4g&t=42s"), "2Vv-BfVoq4g");
+assert.equal(parseYouTubeId("https://youtu.be/2Vv-BfVoq4g?si=abc"), "2Vv-BfVoq4g");
+assert.equal(parseYouTubeId("https://www.youtube.com/shorts/2Vv-BfVoq4g"), "2Vv-BfVoq4g");
+assert.equal(parseYouTubeId("https://music.youtube.com/watch?v=2Vv-BfVoq4g"), "2Vv-BfVoq4g");
+assert.equal(parseYouTubeId("https://m.youtube.com/watch?v=2Vv-BfVoq4g"), "2Vv-BfVoq4g");
+assert.equal(parseYouTubeId("2Vv-BfVoq4g"), "2Vv-BfVoq4g");
+for (const jelek of ["", "https://vimeo.com/12345678901", "https://youtube.com/watch?v=pendek",
+  "https://youtu.be/", "bukan link", "https://youtube.com.evil.com/watch?v=2Vv-BfVoq4g"])
+  assert.equal(parseYouTubeId(jelek), null, `harusnya ditolak: ${jelek}`);
+for (const [id, nama] of MUSIK_PRESETS) {
+  assert.match(id, /^[A-Za-z0-9_-]{11}$/);
+  assert.ok(nama.length > 3);
+}
+// Field musik ikut encode-decode; undangan lama tanpa musik tetap valid.
+assert.equal(decodeData(encodeData({ ...DEMO, musik: "viW0M5R2BLo" })).musik, "viW0M5R2BLo");
+assert.equal(parseYouTubeId(undefined), null);
+
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube`);

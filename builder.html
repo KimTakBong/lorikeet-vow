@@ -56,6 +56,20 @@
       <label>Nomor WhatsApp RSVP<input name="waRsvp" inputmode="tel" placeholder="0812xxxxxxxx"></label>
     </fieldset>
 
+    <fieldset><legend>Musik Latar <small>(dari YouTube)</small></legend>
+      <div class="tpl-pick musik-pick" id="musik-pick" role="radiogroup" aria-label="Pilih musik latar"></div>
+      <label id="musik-custom-wrap" hidden>Link YouTube lagu kalian
+        <input name="musikUrl" type="url" inputmode="url" aria-describedby="musik-error musik-hint"
+               placeholder="https://www.youtube.com/watch?v=…">
+        <small id="musik-hint">Paste link dari YouTube / YouTube Music. Musik mulai saat tamu membuka undangan.</small>
+        <span class="field-error" id="musik-error" role="alert" hidden></span></label>
+      <div class="row musik-actions">
+        <button class="btn ghost small" id="musik-preview" type="button" aria-pressed="false">▶ Dengarkan</button>
+        <small class="note" id="musik-note">Preset &amp; link diputar lewat YouTube.</small>
+      </div>
+      <div id="musik-player" aria-hidden="true"></div>
+    </fieldset>
+
     <fieldset><legend>Daftar Tamu</legend>
       <label>Nama penerima, satu per baris
         <textarea name="penerima" rows="6" required placeholder="Budi Santoso&#10;Keluarga Besar H. Ahmad&#10;Rina & Partner"></textarea></label>

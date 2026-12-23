@@ -24,7 +24,8 @@ static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
 - `index.html` — landing jualan editorial (hero foto, animasi reveal/marquee,
   price list 3 tier) + demo 10 template.
 - `builder.html` — form data pasangan + daftar tamu, live preview, hasil link per tamu
-  (salin / share WhatsApp).
+  (salin / share WhatsApp). Musik latar: tanpa musik / 6 preset / link YouTube
+  sendiri (watch/youtu.be/shorts/music), bisa didengarkan dulu di builder.
 - `undangan.html` — halaman undangan tamu. Data di-encode di URL hash (`#d=...&to=Nama`),
   jadi link langsung jalan tanpa database. Nama tamu tampil di cover.
 - 10 template beda bahasa desain: Editorial Premium (flagship, ditulis sendiri:
@@ -34,12 +35,23 @@ static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
   Sinema Malam (adaptasi open source MIT — atribusi di `THIRD-PARTY.md`). Registry template satu sumber di `assets/data.js`
   (`TEMPLATES`): landing, builder, dan undangan membaca dari situ.
 
+## Musik latar (YouTube)
+
+Data undangan cuma menyimpan video ID (11 char) di field `musik`. Di halaman
+tamu, YouTube IFrame API resmi dimuat dan musik mulai loop saat tamu klik
+"Buka Undangan" (autoplay policy browser), volume 60, tombol floating
+play/pause + atribusi "via YouTube". Undangan lama tanpa field `musik`
+tetap jalan. Batasnya: butuh internet, dan kalau pemilik video mematikan
+embed, musik tidak bunyi dan tombolnya hilang sendiri (undangan tetap
+normal). Iklan YouTube bisa muncul tergantung video/akun tamu. Bukan
+upload MP3 — audio tidak pernah diunduh/diekstrak.
+
 ## Shortcut MVP (sengaja)
 
 - Data di URL → link panjang, tidak ada link pendek, RSVP/ucapan tidak tersimpan
   (RSVP diarahkan ke WhatsApp pasangan).
 - Upgrade saat jualan beneran: Cloudflare Workers + D1 untuk link pendek
-  (`/u/abc123`), RSVP & ucapan tersimpan, foto pasangan asli, musik.
+  (`/u/abc123`), RSVP & ucapan tersimpan, foto pasangan asli.
 - Nomor WhatsApp admin di landing masih placeholder — cari `TODO` di `index.html`.
 - Galeri Editorial Premium memakai foto contoh Unsplash; template lain masih
   placeholder gradient. Foto pasangan asli menyusul di versi berbayar/backend.

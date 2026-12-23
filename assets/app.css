@@ -146,6 +146,14 @@ input[aria-invalid="true"]{border-color:#dc2626}
 .sw-korea{background:linear-gradient(140deg,#fff,#ffe7e7);border:1px solid #f3d5d5}
 .sw-rustic{background:linear-gradient(140deg,#d4846f,#7a9e7e)}
 .sw-sinema{background:linear-gradient(140deg,#0a0a0a 55%,#D4AF37 55%)}
+[hidden]{display:none!important}
+.sw-musik,.sw-tanpa{display:grid;place-items:center;background:#1c1917;color:#e7c873;font-size:19px}
+.sw-tanpa{background:#e9dfcd;color:#8a7a5c}
+.musik-pick{grid-template-columns:1fr}
+@media(min-width:900px){.musik-pick{grid-template-columns:1fr 1fr}}
+.field-error{color:#b91c1c;font-weight:600;font-size:16px}
+.musik-actions{align-items:center;margin-top:2px}
+#musik-player{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .error{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:4px;padding:12px 16px;margin-bottom:14px}
 #hasil{margin-top:30px}#hasil h2{text-align:left}
 #links{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px}

@@ -43,7 +43,7 @@
   <p class="kicker dark reveal">Cara Kerja</p>
   <h2 class="reveal">Tiga Langkah, Langsung Jadi</h2>
   <div class="grid steps">
-    <div class="step reveal" style="--d:0s"><b>01</b><h3>Pilih desain &amp; isi data</h3><p>Nama mempelai, tanggal, tempat, sampai amplop digital. Pratinjau langsung berubah saat kamu mengetik.</p></div>
+    <div class="step reveal" style="--d:0s"><b>01</b><h3>Pilih desain &amp; isi data</h3><p>Nama mempelai, tanggal, tempat, musik YouTube, sampai amplop digital. Pratinjau langsung berubah saat kamu mengetik.</p></div>
     <div class="step reveal" style="--d:.12s"><b>02</b><h3>Masukkan nama tamu</h3><p>Satu nama per baris. Setiap tamu dapat link sendiri dengan namanya tercantum di sampul undangan.</p></div>
     <div class="step reveal" style="--d:.24s"><b>03</b><h3>Forward ke WhatsApp</h3><p>Satu klik langsung membuka WhatsApp dengan pesan undangan yang sudah rapi. Tamu membuka, scroll, konfirmasi hadir.</p></div>
   </div>
@@ -61,6 +61,7 @@
         <li>Katalog template pilihan (10 desain)</li>
         <li>Link personal per tamu, tanpa batas</li>
         <li>Countdown + simpan ke kalender</li>
+        <li>Musik latar YouTube — preset atau link lagu kalian</li>
         <li>Amplop digital &amp; RSVP WhatsApp</li>
         <li>Revisi data sepuasnya sebelum disebar</li>
       </ul>
@@ -113,7 +114,7 @@
     </a>`).join("");
 
   const mq = ["Editorial Premium", "Link personal per tamu", "Foto full-screen",
-    "RSVP WhatsApp", "Amplop digital", "Sekali bayar"];
+    "Musik YouTube pilihan kalian", "RSVP WhatsApp", "Amplop digital", "Sekali bayar"];
   document.getElementById("marquee").innerHTML =
     mq.concat(mq).map((t) => `<span>${t}</span><span class="mq-dot">✦</span>`).join("");
 
