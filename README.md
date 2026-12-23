@@ -2,7 +2,7 @@
 
 Bagian dari suite **Lorikeet** (Flow · Sell · Publish · Engage · **Vow**).
 
-MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (Editorial Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
+MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (5 template Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
 Static HTML/CSS/JS vanilla tanpa build step/dependency + Cloudflare Worker
 tipis (`src/worker.js`) buat short link undangan di D1.
 
@@ -26,23 +26,31 @@ ber-`.html` di-redirect 301 Worker ke versi bersihnya.
 
 ## Cara kerja
 
-- `index.html` — landing jualan editorial (hero foto, animasi reveal/marquee,
-  price list 3 tier) + demo 10 template.
+- `index.html` — landing clean smooth tanpa foto orang (blob gradien, mockup
+  undangan CSS, radius besar, animasi reveal/marquee) + katalog 14 template
+  (5 Premium + 9 Template), price list 3 tier.
 - `/builder` — form data pasangan + daftar tamu, live preview, hasil link
   PENDEK per tamu (`/i/raka-sinta-x7k2?to=Nama+Tamu`, salin / share WhatsApp).
   Musik latar: tanpa musik / 6 preset / link YouTube sendiri
-  (watch/youtu.be/shorts/music), bisa didengarkan dulu di builder.
+  (watch/youtu.be/shorts/music) + pilih section lagu (dari–sampai mm:ss,
+  di-loop), bisa didengarkan dulu di builder. Upload foto: utama, mempelai
+  pria/wanita, galeri maks 8 — dikompres di browser (maks 1600px, target
+  ≤300KB/foto, total ≤2,5MB), preview langsung.
 - `/i/<slug>` — undangan tersimpan di D1 (satu baris per undangan, ditulis
   sekali saat link dibuat; TIDAK ada write per pageview — quota D1 bersama
   akun 100k rows written/hari). Nama tamu dari `?to=`, tampil di cover.
-  API: `POST /api/undangan` (validasi ketat, payload maks 32KB),
-  `GET /api/undangan/<slug>`. Link lama format hash `/undangan#d=...&to=Nama`
+  API: `POST /api/undangan` (validasi ketat; foto JPEG base64 maks 11,
+  total ≤2,5MB, disimpan tabel D1 `foto` karena R2 belum aktif di akun —
+  enable R2 via dashboard untuk pindah), `GET /api/undangan/<slug>`,
+  `GET /foto/<slug>/<kunci>` (cache immutable 1 tahun). Link lama format hash `/undangan#d=...&to=Nama`
   tetap jalan dan jadi fallback kalau API gagal.
-- 10 template beda bahasa desain: Editorial Premium (flagship, ditulis sendiri:
-  sampul majalah foto full-bleed Unsplash, marquee hashtag, parallax, galeri
-  masonry foto asli), Klasik Elegan, Minimal Modern, Botanical (ditulis sendiri)
-  + Ulems Klasik, Mauve Romantis, Album Musik, Korea Minimal, Rustic Floral,
-  Sinema Malam (adaptasi open source MIT — atribusi di `THIRD-PARTY.md`). Registry template satu sumber di `assets/data.js`
+- 14 template: 5 Premium (Editorial Premium original + Black Tie Monochrome,
+  Art Deco Gala, Ivory Arch, Starlight Night — adaptasi bahasa desain MIT,
+  foto full-bleed + galeri masonry) dan 9 Template (Klasik Elegan, Minimal
+  Modern, Botanical original + Ulems Klasik, Mauve Romantis, Album Musik,
+  Korea Minimal, Rustic Floral, Sinema Malam adaptasi MIT — `THIRD-PARTY.md`).
+  Semua memakai foto upload pasangan; kosong = foto contoh Unsplash (premium)
+  / placeholder gradient (standar). Registry template satu sumber di `assets/data.js`
   (`TEMPLATES`): landing, builder, dan undangan membaca dari situ.
 
 ## Musik latar (YouTube)
@@ -62,8 +70,7 @@ upload MP3 — audio tidak pernah diunduh/diekstrak.
 - Undangan tersimpan belum bisa diedit setelah link dibuat (buat link baru).
 - Endpoint buat undangan publik: validasi + cap payload saja, belum ada
   rate-limit/captcha — pantau spam sebelum promosi besar.
-- Upgrade saat jualan beneran: Cloudflare Workers + D1 untuk link pendek
-  (`/u/abc123`), RSVP & ucapan tersimpan, foto pasangan asli.
+- Upgrade berikutnya: RSVP & ucapan tersimpan, edit undangan, rate-limit.
 - Nomor WhatsApp admin di landing masih placeholder — cari `TODO` di `index.html`.
-- Galeri Editorial Premium memakai foto contoh Unsplash; template lain masih
-  placeholder gradient. Foto pasangan asli menyusul di versi berbayar/backend.
+- Foto tersimpan di D1 (base64), bukan R2/object storage: cukup untuk
+  ≤2,5MB/undangan; pindah R2 setelah di-enable di dashboard Cloudflare.

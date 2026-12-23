@@ -15,17 +15,34 @@
   <a class="btn small" href="builder">Buat Undangan</a></header>
 
 <section class="hero">
-  <img class="hero-img" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1400&q=80&auto=format&fit=crop"
-       alt="Pasangan pengantin dengan veil panjang di tepi pantai" fetchpriority="high">
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="kicker hero-anim" style="--d:.05s">Undangan Pernikahan Digital</p>
-    <h1 class="hero-anim" style="--d:.18s">Undangan sekelas<br><em>sampul majalah,</em><br>nama tamu di tiap link.</h1>
-    <p class="sub hero-anim" style="--d:.34s">Pilih desain, isi data kalian, dapat link personal untuk tiap tamu — tinggal forward ke WhatsApp. Tanpa cetak, tanpa ongkir, tanpa ribet.</p>
-    <div class="row hero-anim" style="--d:.5s">
-      <a class="btn big light" href="builder">Coba Buat Sekarang</a>
-      <a class="btn ghost big light" href="#template">Lihat Desain</a>
+    <div class="hero-copy">
+      <p class="kicker dark hero-anim" style="--d:.05s">Undangan Pernikahan Digital</p>
+      <h1 class="hero-anim" style="--d:.18s">Undangan sekelas<br><em>sampul majalah,</em><br>nama tamu di tiap link.</h1>
+      <p class="sub hero-anim" style="--d:.34s">Pilih desain, upload foto kalian, pilih bagian lagu favorit, dapat link personal untuk tiap tamu — tinggal forward ke WhatsApp. Tanpa cetak, tanpa ongkir, tanpa ribet.</p>
+      <div class="row hero-anim" style="--d:.5s">
+        <a class="btn big" href="builder">Coba Buat Sekarang</a>
+        <a class="btn ghost big" href="#template">Lihat Desain</a>
+      </div>
+      <p class="price-note hero-anim" style="--d:.64s">Mulai <b>Rp100.000</b>/pasangan · 14 desain · sekali bayar, link aktif selamanya</p>
     </div>
-    <p class="price-note hero-anim" style="--d:.64s">Mulai <b>Rp100.000</b>/pasangan · 10 desain · sekali bayar, link aktif selamanya</p>
+    <div class="hero-mock hero-anim" style="--d:.4s" aria-hidden="true">
+      <div class="mock-phone">
+        <div class="mock-arch"></div>
+        <p class="mock-kicker">The Wedding of</p>
+        <p class="mock-names">Raka <span>&amp;</span> Sinta</p>
+        <p class="mock-date">14 · 02 · 2027</p>
+        <div class="mock-line"></div>
+        <p class="mock-guest">Kepada Yth.<br><b>Budi Santoso</b></p>
+        <span class="mock-btn">Buka Undangan</span>
+      </div>
+      <span class="chip chip-1">♪ Musik YouTube</span>
+      <span class="chip chip-2">Link pendek per tamu</span>
+      <span class="chip chip-3">Foto kalian sendiri</span>
+    </div>
   </div>
   <a class="scroll-cue" href="#template" aria-label="Gulir ke katalog desain"><span></span></a>
 </section>
@@ -35,15 +52,15 @@
 <section id="template" class="wrap">
   <p class="kicker dark reveal">Katalog</p>
   <h2 class="reveal">Pilih Desain Favoritmu</h2>
-  <p class="sub left reveal">Klik untuk melihat demo undangan hidupnya, persis seperti yang tamu terima. Yang pertama, Editorial Premium, adalah flagship kami.</p>
-  <div class="grid" id="templates"></div>
+  <p class="sub left reveal">Klik untuk melihat demo undangan hidupnya, persis seperti yang tamu terima. Kelompok Premium adalah koleksi Flagship kami.</p>
+  <div id="templates"></div>
 </section>
 
 <section class="wrap alt">
   <p class="kicker dark reveal">Cara Kerja</p>
   <h2 class="reveal">Tiga Langkah, Langsung Jadi</h2>
   <div class="grid steps">
-    <div class="step reveal" style="--d:0s"><b>01</b><h3>Pilih desain &amp; isi data</h3><p>Nama mempelai, tanggal, tempat, musik YouTube, sampai amplop digital. Pratinjau langsung berubah saat kamu mengetik.</p></div>
+    <div class="step reveal" style="--d:0s"><b>01</b><h3>Pilih desain &amp; isi data</h3><p>Nama mempelai, tanggal, tempat, foto kalian, musik YouTube (bisa pilih bagian lagunya), sampai amplop digital. Pratinjau langsung berubah saat kamu mengetik.</p></div>
     <div class="step reveal" style="--d:.12s"><b>02</b><h3>Masukkan nama tamu</h3><p>Satu nama per baris. Setiap tamu dapat link sendiri dengan namanya tercantum di sampul undangan.</p></div>
     <div class="step reveal" style="--d:.24s"><b>03</b><h3>Forward ke WhatsApp</h3><p>Satu klik langsung membuka WhatsApp dengan pesan undangan yang sudah rapi. Tamu membuka, scroll, konfirmasi hadir.</p></div>
   </div>
@@ -58,10 +75,11 @@
       <h3>Template</h3>
       <p class="rp">Rp<span data-count="100000">100.000</span><small>/pasangan</small></p>
       <ul>
-        <li>Katalog template pilihan (10 desain)</li>
+        <li>Katalog template pilihan (9 desain)</li>
+        <li>Upload foto kalian sendiri</li>
         <li>Link personal per tamu, tanpa batas</li>
         <li>Countdown + simpan ke kalender</li>
-        <li>Musik latar YouTube — preset atau link lagu kalian</li>
+        <li>Musik latar YouTube — preset, link sendiri, pilih bagian lagu</li>
         <li>Amplop digital &amp; RSVP WhatsApp</li>
         <li>Revisi data sepuasnya sebelum disebar</li>
       </ul>
@@ -72,8 +90,8 @@
       <h3>Flagship</h3>
       <p class="rp">Rp<span data-count="199000">199.000</span><small>/pasangan</small></p>
       <ul>
-        <li>Template flagship <b>Editorial Premium</b></li>
-        <li>Foto hero full-screen ala sampul majalah</li>
+        <li>5 template <b>Premium</b>: Editorial, Black Tie, Art Deco Gala, Ivory Arch, Starlight</li>
+        <li>Foto kalian full-screen ala sampul majalah</li>
         <li>Animasi scroll premium + parallax</li>
         <li>Galeri foto masonry</li>
         <li>Hashtag pasangan di marquee undangan</li>
@@ -107,11 +125,19 @@
 <script>
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.getElementById("templates").innerHTML = TEMPLATES.map(([id, nama, desc], i) => `
+  const kartu = ([id, nama, desc, grup], i) => `
     <a class="tpl tpl-${id} reveal" style="--d:${(i % 3) * 0.1}s" href="${inviteUrl("", { ...DEMO, template: id }, "Budi Santoso")}">
-      <span class="tpl-names">Raka &amp; Sinta</span>
+      ${grup === "premium" ? `<span class="tag-premium">✦ Premium</span>` : ""}
+      <span class="tpl-names"><span class="tpl-arch" aria-hidden="true"></span>Raka &amp; Sinta</span>
       <span class="tpl-meta"><b>${nama}</b><small>${desc}</small><small class="lihat">Lihat demo →</small></span>
-    </a>`).join("");
+    </a>`;
+  const premium = TEMPLATES.filter((t) => t[3] === "premium");
+  const standar = TEMPLATES.filter((t) => t[3] !== "premium");
+  document.getElementById("templates").innerHTML =
+    `<h3 class="katalog-judul reveal">✦ Koleksi Premium — Flagship</h3>
+     <div class="grid">${premium.map(kartu).join("")}</div>
+     <h3 class="katalog-judul reveal">Koleksi Template</h3>
+     <div class="grid">${standar.map(kartu).join("")}</div>`;
 
   const mq = ["Editorial Premium", "Link personal per tamu", "Foto full-screen",
     "Musik YouTube pilihan kalian", "RSVP WhatsApp", "Amplop digital", "Sekali bayar"];

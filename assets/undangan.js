@@ -13,6 +13,15 @@ function mulai(d, penerima) {
   // Editorial Premium (flagship, ditulis sendiri): foto Unsplash, pola sampul
   // majalah. Foto contoh — pasangan final mengganti dengan foto mereka.
   const ed = tpl === "editorial";
+  const premium = ["editorial", "blacktie", "deco", "ivory", "starlight"].includes(tpl);
+  // Foto upload pasangan: /foto/<slug>/<kunci> (short link) atau blob URL
+  // pratinjau builder. Kosong -> foto contoh Unsplash.
+  const fotoUp = (k) => d.fotoPreview?.[k] ||
+    (d.foto?.[k] && slugAktif ? `/foto/${slugAktif}/${k}` : "");
+  const FOTO_CONTOH = {
+    editorial: "1537633552985-df8429e8048b", blacktie: "1519741497674-611481863552",
+    deco: "1519225421980-715cb0215aed", ivory: "1583939003579-730e3918a45a",
+    starlight: "1511285560929-80b456fea0bc" };
   const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
   const bersih = (s) => String(s || "").replace(/[^A-Za-z0-9]/g, "");
   const hashtag = "#" + bersih(d.priaPanggilan) + bersih(d.wanitaPanggilan) + "Sah";
@@ -34,8 +43,9 @@ function mulai(d, penerima) {
 
   document.getElementById("app").innerHTML = `
   <section class="cover" id="cover">
-    ${ed ? `<img class="ed-hero" src="${foto("1537633552985-df8429e8048b", 1000)}" alt="Pasangan pengantin di tepi pantai" fetchpriority="high">
-    <p class="ed-topbar"><span>The Wedding Issue</span><span>${esc(tglBesar)}</span></p>` : ""}
+    ${premium ? `<img class="ed-hero" src="${esc(fotoUp("utama") || foto(FOTO_CONTOH[tpl], 1000))}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">` : ""}
+    ${ed ? `<p class="ed-topbar"><span>The Wedding Issue</span><span>${esc(tglBesar)}</span></p>` : ""}
+    ${!premium && fotoUp("utama") ? `<img class="cover-foto" src="${esc(fotoUp("utama"))}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">` : ""}
     ${tpl === "album" ? `<div class="album-art" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}&amp;${esc((d.wanitaPanggilan || "?")[0])}</div>` : ""}
     <p class="kicker">The Wedding of</p>
     <h1 class="names">${esc(d.priaPanggilan)} <span class="amp">&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
@@ -59,17 +69,17 @@ function mulai(d, penerima) {
   </section>
 
   ${ed ? `<section class="ed-fullbleed plx reveal">
-    <img src="${foto("1519741497674-611481863552", 1000)}" alt="Buket bunga pengantin diterpa cahaya matahari" loading="lazy">
+    <img src="${esc(fotoUp("g0") || foto("1519741497674-611481863552", 1000))}" alt="Foto pasangan pengantin" loading="lazy">
     <p class="ed-fb-date">${esc(tglBesar)}</p>
     <p class="ed-fb-cap">Save the date</p>
   </section>` : ""}
 
   <section class="sec reveal mempelai" id="mempelai">
-    <div class="person"><div class="mono" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}</div>
+    <div class="person">${fotoUp("pria") ? `<img class="person-foto" src="${esc(fotoUp("pria"))}" alt="Foto ${esc(d.pria)}" loading="lazy">` : `<div class="mono" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}</div>`}
       <h2 class="script">${esc(d.pria)}</h2>
       ${d.ortuPria ? `<p>Putra dari<br>${esc(d.ortuPria)}</p>` : ""}</div>
     <div class="amp-big" aria-hidden="true">&amp;</div>
-    <div class="person"><div class="mono" aria-hidden="true">${esc((d.wanitaPanggilan || "?")[0])}</div>
+    <div class="person">${fotoUp("wanita") ? `<img class="person-foto" src="${esc(fotoUp("wanita"))}" alt="Foto ${esc(d.wanita)}" loading="lazy">` : `<div class="mono" aria-hidden="true">${esc((d.wanitaPanggilan || "?")[0])}</div>`}
       <h2 class="script">${esc(d.wanita)}</h2>
       ${d.ortuWanita ? `<p>Putri dari<br>${esc(d.ortuWanita)}</p>` : ""}</div>
   </section>
@@ -93,7 +103,11 @@ function mulai(d, penerima) {
 
   <section class="sec reveal" id="galeri">
     <h2 class="h">Galeri</h2>${leaf}
-    ${ed ? `<div class="galeri ed-galeri">
+    ${(() => {
+      const up = [0,1,2,3,4,5,6,7].map((i) => fotoUp("g" + i)).filter(Boolean);
+      if (up.length) return `<div class="galeri foto-galeri">${up.map((u) =>
+        `<figure class="reveal"><img src="${esc(u)}" alt="Foto galeri ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" loading="lazy"></figure>`).join("")}</div>`;
+      if (premium) return `<div class="galeri ed-galeri">
       ${[["1583939003579-730e3918a45a", "Pasangan berciuman di tengah taburan confetti"],
          ["1465495976277-4387d4b0b4c6", "Tangan pasangan dengan cincin dan buket"],
          ["1511285560929-80b456fea0bc", "Pasangan melepas balon di pesta pernikahan"],
@@ -104,9 +118,10 @@ function mulai(d, penerima) {
          ["1606800052052-a08af7148866", "Sepasang cincin kawin emas"]]
         .map(([id, alt]) => `<figure class="reveal"><img src="${foto(id, 700)}" alt="${alt}" loading="lazy"></figure>`).join("")}
     </div>
-    <p class="note">Foto contoh — diganti foto kalian di versi final.</p>`
-    : `<div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
-    <p class="note">Foto pasangan tampil di sini pada versi final.</p>`}
+    <p class="note">Foto contoh — diganti foto kalian saat membuat undangan.</p>`;
+      return `<div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
+    <p class="note">Upload foto kalian di builder, tampil di sini.</p>`;
+    })()}
   </section>
 
   ${d.rekening ? `<section class="sec reveal">
@@ -126,7 +141,7 @@ function mulai(d, penerima) {
   </section>
 
   <section class="sec reveal penutup" id="penutup">
-    ${ed ? `<img class="ed-penutup-bg" src="${foto("1532712938310-34cb3982ef74", 1000)}" alt="" aria-hidden="true" loading="lazy">` : ""}
+    ${premium ? `<img class="ed-penutup-bg" src="${esc(fotoUp("utama") || foto("1532712938310-34cb3982ef74", 1000))}" alt="" aria-hidden="true" loading="lazy">` : ""}
     ${leaf}
     <p>Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
     <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
@@ -146,6 +161,8 @@ function mulai(d, penerima) {
   // Musik latar YouTube: API dimuat di awal, play HANYA setelah tamu klik
   // Buka Undangan (autoplay policy). ID divalidasi ulang — data dari URL.
   const musikId = parseYouTubeId(d.musik);
+  const musikStart = Number.isInteger(d.musikStart) ? d.musikStart : 0;
+  const musikEnd = Number.isInteger(d.musikEnd) && d.musikEnd > musikStart ? d.musikEnd : 0;
   let ytPlayer = null, undanganDibuka = false;
   if (musikId) {
     const wrap = document.createElement("div");
@@ -173,7 +190,14 @@ function mulai(d, penerima) {
         events: {
           onReady: (e) => {
             e.target.setVolume(60);
+            if (musikStart) e.target.seekTo(musikStart, true);
             if (undanganDibuka) e.target.playVideo();
+            // Loop section pilihan pasangan: sampai titik akhir -> balik.
+            if (musikEnd) setInterval(() => {
+              if (ytPlayer?.getPlayerState?.() === 1 &&
+                  ytPlayer.getCurrentTime() >= musikEnd)
+                ytPlayer.seekTo(musikStart, true);
+            }, 400);
           },
           onStateChange: (e) => setMain(e.data === 1),
           // Video diblokir embed/pemilik: undangan tetap jalan, tombol hilang.
@@ -195,7 +219,10 @@ function mulai(d, penerima) {
   // Cover: kunci scroll sampai dibuka.
   document.getElementById("buka").addEventListener("click", () => {
     undanganDibuka = true;
-    ytPlayer?.playVideo?.();
+    if (ytPlayer?.playVideo) {
+      if (musikStart && ytPlayer.getCurrentTime() < musikStart) ytPlayer.seekTo(musikStart, true);
+      ytPlayer.playVideo();
+    }
     document.body.classList.remove("locked");
     document.getElementById("cover").classList.add("opened");
     window.scrollTo({ top: innerHeight * 0.92, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -258,6 +285,7 @@ function mulai(d, penerima) {
 // Dua sumber data: short link /i/<slug>?to=Nama (dari D1 lewat API) atau
 // link lama format hash /undangan#d=...&to=Nama (tetap jalan).
 const slug = location.pathname.match(/^\/i\/([a-z0-9-]+)$/)?.[1];
+const slugAktif = slug;
 if (slug) {
   const penerima = new URLSearchParams(location.search).get("to") || "";
   fetch(`/api/undangan/${slug}`)

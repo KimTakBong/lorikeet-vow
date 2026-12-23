@@ -3,14 +3,18 @@
 // /i/*, dan path .html lama (run_worker_first di wrangler.toml).
 // Tidak ada write per pageview: D1 ditulis sekali saat undangan dibuat.
 
-const TEMPLATES = ["editorial", "klasik", "modern", "botanical", "ulems",
-  "mauve", "album", "korea", "rustic", "sinema"];
+const TEMPLATES = ["editorial", "blacktie", "deco", "ivory", "starlight",
+  "klasik", "modern", "botanical", "ulems", "mauve", "album", "korea",
+  "rustic", "sinema"];
 const FIELDS = ["template", "pria", "priaPanggilan", "wanita", "wanitaPanggilan",
   "ortuPria", "ortuWanita", "kutipan", "sumberKutipan", "akadTanggal", "akadJam",
   "akadTempat", "akadAlamat", "akadMaps", "resepsiTanggal", "resepsiJam",
   "resepsiSelesai", "resepsiTempat", "resepsiAlamat", "resepsiMaps", "bank",
   "rekening", "atasNama", "waRsvp", "musik"];
-const MAX_BODY = 32 * 1024;
+const MAX_BODY = 4 * 1024 * 1024; // termasuk foto base64 terkompresi
+const FOTO_KEYS = ["utama", "pria", "wanita",
+  ...Array.from({ length: 8 }, (_, i) => "g" + i)];
+const MAX_FOTO = 400 * 1024, MAX_FOTO_TOTAL = 2.5 * 1024 * 1024;
 
 export function slugify(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -38,6 +42,14 @@ export function validateData(input) {
   if (!TEMPLATES.includes(d.template)) return null;
   if (!d.priaPanggilan || !d.wanitaPanggilan) return null;
   if (d.musik && !/^[A-Za-z0-9_-]{11}$/.test(d.musik)) return null;
+  // Section lagu (detik, opsional): akhir harus setelah mulai.
+  for (const k of ["musikStart", "musikEnd"]) {
+    const v = input[k];
+    if (v === undefined || v === null || v === "") { d[k] = ""; continue; }
+    if (!Number.isInteger(v) || v < 0 || v > 6 * 3600) return null;
+    d[k] = v;
+  }
+  if (d.musikEnd !== "" && d.musikEnd <= (d.musikStart || 0)) return null;
   return d;
 }
 
@@ -46,6 +58,24 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 const json = (obj, status = 200) => new Response(JSON.stringify(obj),
   { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
+// Foto: JPEG base64 hasil kompresi browser. R2 belum aktif di akun
+// (butuh enable dashboard), jadi simpan di D1 tabel foto, serve /foto/*.
+export function validateFotos(input) {
+  if (input === undefined) return [];
+  if (!Array.isArray(input) || input.length > FOTO_KEYS.length) return null;
+  const seen = new Set(); let total = 0; const out = [];
+  for (const f of input) {
+    if (!f || !FOTO_KEYS.includes(f.key) || seen.has(f.key)) return null;
+    if (typeof f.data !== "string" || !f.data.startsWith("/9j/")) return null; // magic JPEG
+    if (!/^[A-Za-z0-9+/=]+$/.test(f.data)) return null;
+    const bytes = Math.floor(f.data.length * 3 / 4);
+    if (bytes > MAX_FOTO) return null;
+    total += bytes; if (total > MAX_FOTO_TOTAL) return null;
+    seen.add(f.key); out.push({ key: f.key, data: f.data });
+  }
+  return out;
+}
+
 async function buatUndangan(req, env) {
   const body = await req.text();
   if (body.length > MAX_BODY) return json({ error: "Data undangan terlalu besar." }, 413);
@@ -53,11 +83,17 @@ async function buatUndangan(req, env) {
   try { input = JSON.parse(body); } catch { return json({ error: "Data tidak valid." }, 400); }
   const d = validateData(input?.data ?? input);
   if (!d) return json({ error: "Data undangan tidak valid — cek nama mempelai & template." }, 400);
+  const fotos = validateFotos(input?.fotos);
+  if (!fotos) return json({ error: "Foto tidak valid / terlalu besar (maks 11 foto, total 2,5MB)." }, 400);
+  if (fotos.length) d.foto = Object.fromEntries(fotos.map((f) => [f.key, 1]));
   for (let coba = 0; coba < 5; coba++) {
     const slug = makeSlug(d);
     try {
-      await env.DB.prepare("INSERT INTO undangan (slug, data) VALUES (?, ?)")
-        .bind(slug, JSON.stringify(d)).run();
+      const stmts = [env.DB.prepare("INSERT INTO undangan (slug, data) VALUES (?, ?)")
+        .bind(slug, JSON.stringify(d))];
+      for (const f of fotos) stmts.push(env.DB.prepare(
+        "INSERT INTO foto (slug, kunci, data) VALUES (?, ?, ?)").bind(slug, f.key, f.data));
+      await env.DB.batch(stmts);
       return json({ slug, url: `/i/${slug}` }, 201);
     } catch (e) {
       if (!/unique|constraint/i.test(String(e))) throw e; // tabrakan slug: coba kode lain
@@ -101,6 +137,17 @@ export default {
       return d ? json({ data: d }) : json({ error: "Undangan tidak ditemukan." }, 404);
     }
 
+    const fotoM = path.match(/^\/foto\/([a-z0-9-]+)\/(utama|pria|wanita|g[0-7])$/);
+    if (fotoM && req.method === "GET") {
+      const row = await env.DB.prepare("SELECT data FROM foto WHERE slug = ? AND kunci = ?")
+        .bind(fotoM[1], fotoM[2]).first();
+      if (!row) return new Response("Foto tidak ditemukan", { status: 404 });
+      const bytes = Uint8Array.from(atob(row.data), (c) => c.charCodeAt(0));
+      return new Response(bytes, { headers: {
+        "content-type": "image/jpeg",
+        "cache-control": "public, max-age=31536000, immutable" } });
+    }
+
     const slug = path.match(/^\/i\/([a-z0-9-]+)$/)?.[1];
     if (slug && req.method === "GET") {
       const d = await ambilUndangan(env, slug);
@@ -112,6 +159,7 @@ export default {
         .replace("</head>",
           `<meta property="og:title" content="${esc(judul)}">` +
           `<meta property="og:description" content="Undangan pernikahan digital ${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}">` +
+          (d.foto?.utama ? `<meta property="og:image" content="${url.origin}/foto/${slug}/utama">` : "") +
           `<link rel="canonical" href="${url.origin}/i/${slug}"></head>`);
       return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
     }

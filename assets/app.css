@@ -77,8 +77,27 @@ a{color:#9d174d}:focus-visible{outline:3px solid #a16207;outline-offset:2px}
 .tpl-meta .lihat{color:#a16207;font-weight:600;opacity:1;margin-top:8px}
 .tpl-editorial .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
   font-family:"Cormorant",Georgia,serif;font-weight:600;text-transform:uppercase;font-size:40px;line-height:1.02;
-  background:linear-gradient(180deg,transparent 30%,rgba(10,8,6,.8)),
-  url("https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=80&auto=format&fit=crop") center 28%/cover}
+  background:radial-gradient(circle at 80% 15%,rgba(231,200,115,.4),transparent 45%),linear-gradient(160deg,#3a332a,#14100c 70%)}
+.tpl .tag-premium{position:absolute;top:14px;right:14px;z-index:2;background:#a16207;color:#fff;
+  font:600 10px "Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px}
+.tpl{position:relative}
+.katalog-judul{font:600 12px "Montserrat",sans-serif;letter-spacing:.3em;text-transform:uppercase;
+  color:#a16207;margin:38px 0 16px}
+.katalog-judul:first-of-type{margin-top:8px}
+
+.tpl-blacktie .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:"Playfair Display",Georgia,serif;font-weight:700;text-transform:uppercase;font-size:34px;line-height:1.05;
+  background:radial-gradient(circle at 82% 12%,rgba(201,168,106,.45),transparent 42%),linear-gradient(160deg,#2b2b2b,#050505 72%)}
+.tpl-deco .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#e9c766;
+  font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.06em;font-size:32px;line-height:1.1;
+  background:radial-gradient(circle at 50% 0%,rgba(233,199,102,.4),transparent 55%),linear-gradient(170deg,#2b1f08,#0b0906 72%)}
+.tpl-ivory .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1.05;
+  background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.55),transparent 45%),linear-gradient(160deg,#e8b4a0,#b76e57 78%)}
+.tpl-starlight .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;
+  background:radial-gradient(circle at 78% 14%,rgba(242,212,146,.45),transparent 40%),linear-gradient(170deg,#23265c,#07081a 75%)}
+@media(min-width:900px){.tpl-editorial,.tpl-blacktie{grid-column:span 2}}
 .tpl-klasik .tpl-names{background:linear-gradient(160deg,#FDF2F8,#fef3c7);color:#9d174d}
 .tpl-modern .tpl-names{background:#111;color:#fff;font-family:system-ui,sans-serif;font-weight:800;text-transform:uppercase;font-size:34px;letter-spacing:-.02em}
 .tpl-botanical .tpl-names{background:linear-gradient(160deg,#eef2e2,#dbe5c8);color:#4a5d3a;font-style:italic}
@@ -137,6 +156,10 @@ input[aria-invalid="true"]{border-color:#dc2626}
 .tpl-pick input{width:auto;min-height:auto;accent-color:#a16207}
 .sw{width:38px;height:38px;border-radius:4px;flex:none}
 .sw-editorial{background:linear-gradient(140deg,#1c1917 55%,#e7c873 55%)}
+.sw-blacktie{background:linear-gradient(140deg,#0a0a0a 55%,#c9a86a 55%)}
+.sw-deco{background:linear-gradient(140deg,#171106 55%,#e9c766 55%)}
+.sw-ivory{background:linear-gradient(140deg,#fbf7f0 55%,#b76e57 55%);border:1px solid #ecd9c8}
+.sw-starlight{background:linear-gradient(140deg,#141433 55%,#f2d492 55%)}
 .sw-klasik{background:linear-gradient(140deg,#fbcfe8,#fde68a)}
 .sw-modern{background:linear-gradient(140deg,#111 55%,#fff 55%);border:1px solid #ddd}
 .sw-botanical{background:linear-gradient(140deg,#dbe5c8,#7d9b63)}
@@ -180,7 +203,7 @@ input[aria-invalid="true"]{border-color:#dc2626}
 @media(min-width:900px){
   .nav{padding-inline:max(5vw,calc((100vw - 1240px)/2))}
   .hero-inner{max-width:calc(1240px + 10vw)}
-  .hero h1{font-size:clamp(72px,7.5vw,112px)}
+  .hero h1{font-size:clamp(56px,5.6vw,84px)}
   .wrap{max-width:calc(1240px + 10vw)}
   .wrap.alt>*{max-width:calc(1240px + 10vw)}
   .grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
@@ -188,3 +211,93 @@ input[aria-invalid="true"]{border-color:#dc2626}
   .builder{max-width:calc(1240px + 10vw);grid-template-columns:1fr 420px}
   .tpl-pick{grid-template-columns:1fr 1fr}
 }
+
+/* Builder: upload foto + section musik */
+.foto-grid{display:grid;gap:12px}
+@media(min-width:700px){.foto-grid{grid-template-columns:repeat(3,1fr)}}
+.foto-slot{border:1.5px dashed #ddd0b8;border-radius:4px;padding:14px;display:grid;gap:8px;align-content:start}
+.foto-slot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.foto-slot .kosong{aspect-ratio:4/3;display:grid;place-items:center;background:#faf3e3;color:#8a7a5c;
+  font-size:15px;border-radius:4px;text-align:center;padding:10px}
+.foto-slot small{opacity:.7;font-weight:400}
+.foto-thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.foto-thumbs figure{position:relative;width:92px}
+.foto-thumbs img{width:92px;height:92px;object-fit:cover;border-radius:4px;display:block}
+.foto-thumbs figcaption{font-size:12px;opacity:.7;text-align:center;margin-top:3px}
+.foto-hapus{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;
+  background:rgba(20,16,12,.82);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.musik-section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ===== Landing clean + smooth banget (tanpa foto orang, nol sudut tajam) ===== */
+body{background:linear-gradient(180deg,#fdf9f3,#faf3e8 40%,#fdf9f3)}
+.btn{border-radius:999px}
+.nav{border-bottom:0;box-shadow:0 10px 36px rgba(122,90,40,.08)}
+.hero{min-height:auto;color:#1c1917;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 85% 8%,#f6dfc0,transparent 65%),
+  radial-gradient(ellipse 60% 50% at 8% 90%,#f3d9cf,transparent 65%),
+  linear-gradient(165deg,#fdf9f3,#f8ecdb)}
+.hero::after{display:none}
+.hero-inner{display:grid;gap:44px;align-items:center;padding:76px 5vw 96px}
+@media(min-width:900px){.hero-inner{grid-template-columns:1.15fr .85fr;padding-top:96px}}
+.hero h1{color:#1c1917}
+.hero h1 em{color:#b76e57}
+.hero .sub{color:#4a3f36}
+.hero .price-note{color:#6b5a48}.hero .price-note b{color:#a16207}
+.blob{position:absolute;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;filter:blur(2px);
+  animation:blob-float 14s ease-in-out infinite alternate}
+.blob-1{width:420px;height:420px;right:-120px;top:-140px;background:linear-gradient(140deg,#f2cf9e,#e8b4a0);opacity:.55}
+.blob-2{width:300px;height:300px;left:-110px;bottom:-90px;background:linear-gradient(140deg,#dbe5c8,#b7c9a8);opacity:.5;animation-delay:-6s}
+.blob-3{width:150px;height:150px;left:44%;top:12%;background:linear-gradient(140deg,#f6dfc0,#f3d9cf);opacity:.6;animation-delay:-3s}
+@keyframes blob-float{from{transform:translateY(0) rotate(0)}to{transform:translateY(26px) rotate(8deg)}}
+.hero-mock{position:relative;justify-self:center}
+.mock-phone{width:min(300px,80vw);aspect-ratio:9/18.2;background:linear-gradient(175deg,#fffdf9,#f8ecdb);
+  border-radius:48px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 40px 80px rgba(122,90,40,.28),inset 0 0 0 1px #ecd9c8;
+  animation:mock-float 7s ease-in-out infinite alternate}
+@keyframes mock-float{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-14px) rotate(1.2deg)}}
+.mock-arch{width:150px;height:190px;margin:6px auto 20px;border-radius:999px 999px 26px 26px;
+  background:radial-gradient(circle at 72% 22%,#fff8,transparent 45%),
+  linear-gradient(165deg,#e8b4a0,#b76e57 70%,#8a4f3c);box-shadow:inset 0 0 0 6px #ffffff55}
+.mock-kicker{font:600 10px "Montserrat",sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#a16207}
+.mock-names{font-family:"Cormorant",Georgia,serif;font-weight:600;font-style:italic;font-size:40px;line-height:1.05;margin:8px 0 4px}
+.mock-names span{color:#b76e57}
+.mock-date{font:600 12px "Montserrat",sans-serif;letter-spacing:.3em;color:#8a7a5c}
+.mock-line{width:56px;height:2px;border-radius:99px;background:#d9a184;margin:18px auto}
+.mock-guest{font-size:16px;color:#6b5a48}.mock-guest b{color:#1c1917;font-size:19px}
+.mock-btn{display:inline-block;margin-top:20px;background:#1c1917;color:#faf7f2;border-radius:999px;
+  padding:13px 28px;font:600 12px "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.chip{position:absolute;background:#fffdf9;border-radius:999px;padding:10px 18px;white-space:nowrap;
+  font:600 13px "Montserrat",sans-serif;color:#7a4a3a;box-shadow:0 18px 40px rgba(122,90,40,.22);
+  animation:mock-float 6s ease-in-out infinite alternate}
+.chip-1{top:12%;left:-64px}.chip-2{bottom:20%;right:-72px;animation-delay:-2s}
+.chip-3{bottom:-14px;left:-30px;animation-delay:-4s}
+@media(max-width:640px){.chip-1{left:-8px}.chip-2{right:-8px}.chip-3{left:0}}
+.scroll-cue span{background:linear-gradient(#b76e57,transparent)}
+.marquee{border-radius:999px;margin:8px 5vw 0}
+.wrap.alt{border-radius:48px;margin:0 3vw}
+.tpl{border-radius:32px;border:0;box-shadow:0 18px 44px rgba(122,90,40,.13)}
+.tpl:hover{box-shadow:0 30px 64px rgba(122,90,40,.22)}
+.tpl-names{border-radius:0 0 32px 32px}
+.tpl-arch{position:absolute;width:120px;height:150px;border-radius:999px 999px 22px 22px;
+  background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);
+  top:26px;right:26px}
+.tpl-meta{padding:22px 24px 26px}
+.tpl .tag-premium{border-radius:999px;box-shadow:0 10px 24px rgba(161,98,7,.4)}
+.plan{border-radius:36px;border:0;box-shadow:0 18px 44px rgba(122,90,40,.13)}
+.plan.hot{box-shadow:0 30px 64px rgba(28,25,23,.35)}
+.plan .tag{border-radius:999px}
+.step{background:#fffdf9;border-top:0;border-radius:32px;padding:30px 26px;
+  box-shadow:0 18px 44px rgba(122,90,40,.1)}
+footer{border-radius:48px 48px 0 0;margin-top:24px}
+/* Builder ikut smooth */
+fieldset{border-radius:28px}
+input,textarea{border-radius:16px}
+.tpl-pick label{border-radius:20px}
+.sw{border-radius:14px}
+.foto-slot{border-radius:24px}
+.foto-slot img,.foto-slot .kosong{border-radius:18px}
+.foto-thumbs img{border-radius:18px}
+#links li{border-radius:24px}
+.error{border-radius:20px}
+@media(prefers-reduced-motion:reduce){
+  .blob,.mock-phone,.chip{animation:none}}

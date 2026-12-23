@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { createRequire } from "node:module";
-const { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
+const { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, parseWaktu, fmtWaktu, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
 
 // Encode-decode bolak-balik, termasuk karakter Indonesia & emoji.
 const data = { ...DEMO, pria: "Raka éè & Sinta 💍", kutipan: "kasih <sayang> \"selamanya\"" };
@@ -57,7 +57,7 @@ assert.ok(readFileSync("./assets/builder.js", "utf8").includes('new URL(".", loc
   "builder.js harus hitung base dari direktori URL (clean-URL aman)");
 
 // Short link: slug nama pasangan + kode acak, validasi data server.
-const { slugify, makeSlug, validateData } = await import("./src/worker.js");
+const { slugify, makeSlug, validateData, validateFotos } = await import("./src/worker.js");
 assert.equal(slugify("Raka Pradana!"), "raka-pradana");
 assert.equal(makeSlug(DEMO, () => "x7k2"), "raka-sinta-x7k2");
 assert.match(makeSlug(DEMO), /^raka-sinta-[a-z0-9]{4}$/);
@@ -69,4 +69,31 @@ assert.equal(validateData({ ...DEMO, kutipan: "x".repeat(2001) }), null);
 assert.equal(validateData("bukan objek"), null);
 assert.equal(validateData({ ...DEMO, jahat: "<script>" }).jahat, undefined);
 
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi short link`);
+// Section lagu: parse mm:ss, validasi server akhir > mulai.
+assert.equal(parseWaktu("0:45"), 45);
+assert.equal(parseWaktu("1:20"), 80);
+assert.equal(parseWaktu("1:02:03"), 3723);
+assert.equal(parseWaktu("45"), 45);
+assert.equal(parseWaktu(""), null);
+assert.equal(parseWaktu("0:75"), null);
+assert.equal(parseWaktu("abc"), null);
+assert.equal(fmtWaktu(80), "1:20");
+assert.equal(validateData({ ...DEMO, musikStart: 45, musikEnd: 80 }).musikEnd, 80);
+assert.equal(validateData({ ...DEMO, musikStart: 80, musikEnd: 45 }), null);
+assert.equal(validateData({ ...DEMO, musikEnd: -1 }), null);
+// Foto: JPEG base64 saja, kunci whitelist, cap jumlah/ukuran.
+assert.equal(validateFotos(undefined).length, 0);
+assert.equal(validateFotos([{ key: "utama", data: "/9j/" + "A".repeat(100) }]).length, 1);
+assert.equal(validateFotos([{ key: "jahat", data: "/9j/AAAA" }]), null);
+assert.equal(validateFotos([{ key: "utama", data: "iVBORw0KGgo=" }]), null);
+assert.equal(validateFotos([{ key: "utama", data: "/9j/" + "A".repeat(600000) }]), null);
+assert.equal(validateFotos(Array.from({ length: 12 }, (_, i) => ({ key: "g" + (i % 8), data: "/9j/AAAA" }))), null);
+// Premium: 5 template kelompok premium.
+assert.equal(TEMPLATES.filter((t) => t[3] === "premium").length, 5);
+// Landing tanpa foto orang + smooth: nol unsplash, radius besar.
+const indexHtml = readFileSync("./index.html", "utf8");
+assert.ok(!indexHtml.includes("unsplash"), "landing tidak boleh foto orang");
+assert.ok(!appCss.includes("unsplash"), "kartu katalog tidak boleh foto orang");
+assert.ok(appCss.includes("border-radius:32px") && appCss.includes("border-radius:999px"));
+
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi, foto upload, section lagu, 5 premium, landing clean smooth`);

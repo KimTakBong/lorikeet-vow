@@ -3,8 +3,13 @@
 // saat jualan beneran butuh link pendek + RSVP/ucapan tersimpan.
 // Registry template: satu sumber buat landing, builder, dan validasi undangan.
 // Template adaptasi open source MIT: atribusi lengkap di THIRD-PARTY.md.
+// Elemen ke-4 "premium" = kelompok Flagship di katalog landing/builder.
 const TEMPLATES = [
-  ["editorial", "Editorial Premium", "Sampul majalah: foto full-bleed, tipografi raksasa, marquee hashtag, galeri foto asli."],
+  ["editorial", "Editorial Premium", "Sampul majalah: foto full-bleed, tipografi raksasa, marquee hashtag, galeri foto asli.", "premium"],
+  ["blacktie", "Black Tie Monochrome", "Hitam-putih formal black-tie: monogram inisial, serif tenang, foto full-bleed.", "premium"],
+  ["deco", "Art Deco Gala", "Gala malam 1926: hitam-emas, ornamen deco, huruf Limelight, foto full-bleed.", "premium"],
+  ["ivory", "Ivory Arch", "Ivory & rose gold, bingkai arch, serif anggun, foto full-bleed.", "premium"],
+  ["starlight", "Starlight Night", "Langit malam berbintang, foto gelap full-bleed, serif editorial.", "premium"],
   ["klasik", "Klasik Elegan", "Pink & gold, huruf script romantis, bingkai emas."],
   ["modern", "Minimal Modern", "Hitam-putih, tipografi besar, tegas dan kekinian."],
   ["botanical", "Botanical", "Sage & cream, ornamen daun, tenang dan alami."],
@@ -63,6 +68,17 @@ const DEMO = {
   musik: "2Vv-BfVoq4g",
 };
 
+// "0:45" / "1:02:03" / "45" -> detik; kosong/salah -> null.
+function parseWaktu(input) {
+  const s = String(input ?? "").trim();
+  if (!s) return null;
+  const m = s.match(/^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/) || s.match(/^(\d+)$/);
+  if (!m) return null;
+  return m.length === 2 ? +m[1] : (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]);
+}
+const fmtWaktu = (detik) => detik == null || detik === "" ? "" :
+  `${Math.floor(detik / 60)}:${String(Math.floor(detik % 60)).padStart(2, "0")}`;
+
 function encodeData(obj) {
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
   let bin = "";
@@ -87,4 +103,4 @@ function inviteUrl(base, data, penerima) {
   return `${base}undangan#d=${encodeData(data)}&to=${encodeURIComponent(penerima || "")}`;
 }
 
-if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, encodeData, decodeData, esc, inviteUrl };
+if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, parseWaktu, fmtWaktu, encodeData, decodeData, esc, inviteUrl };

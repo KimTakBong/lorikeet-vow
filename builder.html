@@ -56,6 +56,18 @@
       <label>Nomor WhatsApp RSVP<input name="waRsvp" inputmode="tel" placeholder="0812xxxxxxxx"></label>
     </fieldset>
 
+    <fieldset><legend>Foto Kalian <small>(opsional, maks 11 foto)</small></legend>
+      <p class="sub">Upload dari HP/laptop — otomatis dikompres, pratinjau langsung berubah.
+      Kosongkan kalau mau pakai foto contoh.</p>
+      <div class="foto-grid" id="foto-grid"></div>
+      <label>Galeri <small>(maks 8 foto)</small>
+        <input type="file" id="foto-galeri" accept="image/*" multiple>
+        <small>Pilih beberapa sekaligus. Tampil di bagian Galeri undangan.</small></label>
+      <div class="foto-thumbs" id="galeri-thumbs"></div>
+      <span class="field-error" id="foto-error" role="alert" hidden></span>
+      <small class="note" id="foto-note"></small>
+    </fieldset>
+
     <fieldset><legend>Musik Latar <small>(dari YouTube)</small></legend>
       <div class="tpl-pick musik-pick" id="musik-pick" role="radiogroup" aria-label="Pilih musik latar"></div>
       <label id="musik-custom-wrap" hidden>Link YouTube lagu kalian
@@ -63,6 +75,15 @@
                placeholder="https://www.youtube.com/watch?v=…">
         <small id="musik-hint">Paste link dari YouTube / YouTube Music. Musik mulai saat tamu membuka undangan.</small>
         <span class="field-error" id="musik-error" role="alert" hidden></span></label>
+      <div class="musik-section">
+        <label>Putar dari <small>(menit:detik)</small>
+          <input name="musikStart" inputmode="numeric" placeholder="0:45" aria-describedby="musik-section-error"></label>
+        <label>Sampai <small>(menit:detik)</small>
+          <input name="musikEnd" inputmode="numeric" placeholder="1:20" aria-describedby="musik-section-error"></label>
+      </div>
+      <small class="note">Bagian lagu favorit saja, mis. reff <b>0:45–1:20</b> — bagian itu yang
+      diputar berulang. Kosongkan dua-duanya kalau mau lagu full.</small>
+      <span class="field-error" id="musik-section-error" role="alert" hidden></span>
       <div class="row musik-actions">
         <button class="btn ghost small" id="musik-preview" type="button" aria-pressed="false">▶ Dengarkan</button>
         <small class="note" id="musik-note">Preset &amp; link diputar lewat YouTube.</small>
