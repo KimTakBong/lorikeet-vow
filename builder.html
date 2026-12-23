@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Undangan — Lorikeet Vow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="nav"><a class="logo" href="index.html">Lorikeet <span>Vow</span><small>Undangan Digital</small></a>
+  <span class="price-note">Rp100.000/pasangan</span></header>
+
+<main class="builder">
+  <form id="form" novalidate>
+    <h1>Buat Undangan Kalian</h1>
+    <p class="sub">Isi data di bawah, pratinjau langsung berubah. Selesai? Link per tamu langsung jadi.</p>
+
+    <fieldset><legend>Desain</legend>
+      <div class="tpl-pick" role="radiogroup" aria-label="Pilih template">
+        <label><input type="radio" name="template" value="klasik" checked><span class="sw sw-klasik"></span>Klasik Elegan</label>
+        <label><input type="radio" name="template" value="modern"><span class="sw sw-modern"></span>Minimal Modern</label>
+        <label><input type="radio" name="template" value="botanical"><span class="sw sw-botanical"></span>Botanical</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Mempelai</legend>
+      <label>Nama lengkap pria<input name="pria" required placeholder="Raka Pradana"></label>
+      <label>Nama panggilan pria<input name="priaPanggilan" required placeholder="Raka"></label>
+      <label>Nama lengkap wanita<input name="wanita" required placeholder="Sinta Maharani"></label>
+      <label>Nama panggilan wanita<input name="wanitaPanggilan" required placeholder="Sinta"></label>
+      <label>Orang tua pria <small>(opsional)</small><input name="ortuPria" placeholder="Bapak … & Ibu …"></label>
+      <label>Orang tua wanita <small>(opsional)</small><input name="ortuWanita" placeholder="Bapak … & Ibu …"></label>
+      <label>Kutipan / ayat <small>(opsional)</small><textarea name="kutipan" rows="3"></textarea></label>
+      <label>Sumber kutipan <small>(opsional)</small><input name="sumberKutipan" placeholder="QS. Ar-Rum: 21"></label>
+    </fieldset>
+
+    <fieldset><legend>Akad Nikah</legend>
+      <label>Tanggal<input type="date" name="akadTanggal" required></label>
+      <label>Jam mulai<input type="time" name="akadJam" required></label>
+      <label>Nama tempat<input name="akadTempat" required placeholder="Masjid / rumah / gedung"></label>
+      <label>Alamat<input name="akadAlamat" required></label>
+      <label>Link Google Maps <small>(opsional)</small><input type="url" name="akadMaps" placeholder="https://maps.app.goo.gl/…"></label>
+    </fieldset>
+
+    <fieldset><legend>Resepsi</legend>
+      <label>Tanggal<input type="date" name="resepsiTanggal" required></label>
+      <label>Jam mulai<input type="time" name="resepsiJam" required></label>
+      <label>Jam selesai<input type="time" name="resepsiSelesai"></label>
+      <label>Nama tempat<input name="resepsiTempat" required></label>
+      <label>Alamat<input name="resepsiAlamat" required></label>
+      <label>Link Google Maps <small>(opsional)</small><input type="url" name="resepsiMaps" placeholder="https://maps.app.goo.gl/…"></label>
+    </fieldset>
+
+    <fieldset><legend>Amplop Digital &amp; RSVP <small>(opsional)</small></legend>
+      <label>Bank / e-wallet<input name="bank" placeholder="BCA / DANA / OVO"></label>
+      <label>Nomor rekening / HP<input name="rekening" inputmode="numeric"></label>
+      <label>Atas nama<input name="atasNama"></label>
+      <label>Nomor WhatsApp RSVP<input name="waRsvp" inputmode="tel" placeholder="0812xxxxxxxx"></label>
+    </fieldset>
+
+    <fieldset><legend>Daftar Tamu</legend>
+      <label>Nama penerima, satu per baris
+        <textarea name="penerima" rows="6" required placeholder="Budi Santoso&#10;Keluarga Besar H. Ahmad&#10;Rina & Partner"></textarea></label>
+    </fieldset>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="btn big full" type="submit">Buat Link Undangan</button>
+    <section id="hasil" hidden aria-live="polite">
+      <h2>Link Undangan Jadi 🎉</h2>
+      <p class="sub">Kirim tiap link ke tamunya. Nama mereka tercantum di sampul undangan.</p>
+      <button class="btn ghost" id="salin-semua" type="button">Salin Semua Link</button>
+      <ul id="links"></ul>
+    </section>
+  </form>
+
+  <aside class="preview" aria-label="Pratinjau undangan">
+    <div class="phone-frame"><iframe id="preview" title="Pratinjau undangan"></iframe></div>
+    <p class="note">Pratinjau langsung — tampilan tamu di HP.</p>
+  </aside>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/builder.js"></script>
+</body>
+</html>

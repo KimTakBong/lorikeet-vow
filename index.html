@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorikeet Vow — Undangan Digital Rp100rb per Pasangan</title>
+<meta name="description" content="Undangan pernikahan online elegan, link personal per tamu, siap forward ke WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="nav"><span class="logo">Lorikeet <span>Vow</span><small>Undangan Digital</small></span>
+  <a class="btn small" href="builder.html">Buat Undangan</a></header>
+
+<section class="hero">
+  <p class="kicker">Undangan Pernikahan Digital</p>
+  <h1>Undangan elegan,<br><em>nama tamu tercantum</em> di setiap link.</h1>
+  <p class="sub">Pilih desain, isi data kalian, dapat link personal untuk tiap tamu — tinggal forward ke WhatsApp. Tanpa cetak, tanpa ongkir, tanpa ribet.</p>
+  <div class="row">
+    <a class="btn big" href="builder.html">Coba Buat Sekarang</a>
+    <a class="btn ghost big" href="#template">Lihat Contoh</a>
+  </div>
+  <p class="price-note">Mulai <b>Rp100.000</b> per pasangan — sekali bayar, link aktif selamanya.</p>
+</section>
+
+<section id="template" class="wrap">
+  <h2>Pilih Desain Favoritmu</h2>
+  <p class="sub center">Klik untuk melihat demo undangan hidupnya, persis seperti yang tamu terima.</p>
+  <div class="grid" id="templates"></div>
+</section>
+
+<section class="wrap">
+  <h2>Cara Kerja</h2>
+  <div class="grid steps">
+    <div class="step"><b>1</b><h3>Pilih desain &amp; isi data</h3><p>Nama mempelai, tanggal, tempat, sampai amplop digital. Pratinjau langsung berubah saat kamu mengetik.</p></div>
+    <div class="step"><b>2</b><h3>Masukkan nama tamu</h3><p>Satu nama per baris. Setiap tamu dapat link sendiri dengan namanya tercantum di sampul undangan.</p></div>
+    <div class="step"><b>3</b><h3>Forward ke WhatsApp</h3><p>Satu klik langsung membuka WhatsApp dengan pesan undangan yang sudah rapi. Tamu membuka, scroll, konfirmasi hadir.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Harga</h2>
+  <div class="grid harga">
+    <div class="plan hot"><p class="tag">Paling Laris</p><h3>Template Pilihan</h3>
+      <p class="rp">Rp100.000<span>/pasangan</span></p>
+      <ul><li>3 desain premium siap pakai</li><li>Link personal per tamu, tanpa batas</li>
+      <li>Countdown + simpan ke kalender</li><li>Amplop digital &amp; RSVP WhatsApp</li>
+      <li>Revisi data sepuasnya sebelum disebar</li></ul>
+      <a class="btn" href="builder.html">Buat Sekarang</a></div>
+    <div class="plan"><h3>Desain Custom</h3>
+      <p class="rp">Chat Admin</p>
+      <ul><li>Desain eksklusif sesuai tema kalian</li><li>Warna, font, dan ornamen bebas request</li>
+      <li>Semua fitur paket template</li><li>Prioritas pengerjaan</li></ul>
+      <!-- TODO: ganti nomor WhatsApp admin (Alfan) -->
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/6281200000000?text=Halo%2C%20saya%20mau%20tanya%20undangan%20digital%20desain%20custom.">Tanya via WhatsApp</a></div>
+  </div>
+</section>
+
+<footer>
+  <p class="script">Sampai jumpa di hari bahagia kalian</p>
+  <!-- TODO: ganti nomor WhatsApp admin (Alfan) -->
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/6281200000000?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital.">Pesan via WhatsApp</a>
+</footer>
+<script src="assets/data.js"></script>
+<script>
+  const T = [
+    ["klasik", "Klasik Elegan", "Pink & gold, huruf script romantis, bingkai emas."],
+    ["modern", "Minimal Modern", "Hitam-putih, tipografi besar, tegas dan kekinian."],
+    ["botanical", "Botanical", "Sage & cream, ornamen daun, tenang dan alami."],
+  ];
+  document.getElementById("templates").innerHTML = T.map(([id, nama, desc]) => `
+    <a class="tpl tpl-${id}" href="${inviteUrl("", { ...DEMO, template: id }, "Budi Santoso")}">
+      <span class="tpl-names">Raka &amp; Sinta</span>
+      <span class="tpl-meta"><b>${nama}</b><small>${desc}</small><small class="lihat">Lihat demo →</small></span>
+    </a>`).join("");
+</script>
+</body>
+</html>

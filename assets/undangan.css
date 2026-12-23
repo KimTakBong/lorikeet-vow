@@ -1,0 +1,101 @@
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Cormorant Infant",Georgia,serif;font-size:19px;line-height:1.55;color:#3f2a33;overflow-x:hidden}
+body.locked{overflow:hidden;height:100dvh}
+.backdrop{position:fixed;inset:0;z-index:-1;background:#FDF2F8}
+.phone{max-width:480px;margin:0 auto;min-height:100dvh;background:#fffdfb;box-shadow:0 0 60px rgba(0,0,0,.18);position:relative}
+@media(min-width:560px){.phone{margin:24px auto;border-radius:28px;overflow:hidden}}
+.sec{padding:56px 28px;text-align:center}
+.h{font-size:32px;font-weight:600}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:13px}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.orn{width:130px;height:28px;margin:14px auto;display:block;color:#A16207}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;
+  background:#DB2777;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)} .btn:focus-visible,a:focus-visible{outline:3px solid #A16207;outline-offset:2px}
+.btn.ghost{background:transparent;color:#9d174d;border:1.5px solid currentColor}
+.btn.big{font-size:17px;padding:14px 30px;box-shadow:0 10px 24px rgba(219,39,119,.35)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.card{background:#FDF2F8;border:1px solid #f9a8d4;border-radius:20px;padding:28px 20px;margin:18px 0}
+.card h3{font-size:26px}.tgl{font-weight:600;font-size:20px}.tempat{font-weight:600;font-size:21px}
+.alamat{opacity:.85}.note{font-size:15px;opacity:.7;margin-top:10px}
+blockquote{font-style:italic;margin:22px 4px}cite{display:block;margin-top:10px;font-style:normal;font-weight:600}
+.salam{font-weight:600;margin-bottom:14px}
+.mono{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Great Vibes",cursive;font-size:48px;color:#DB2777;background:#FDF2F8;border:2px solid #A16207}
+.mempelai .script{font-size:40px;color:#9d174d}
+.amp-big{font-family:"Great Vibes",cursive;font-size:54px;color:#A16207;margin:18px 0}
+.count{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.count div{background:#DB2777;color:#fff;border-radius:16px;min-width:68px;padding:14px 6px}
+.count b{display:block;font:800 28px system-ui,sans-serif}.count span{font-size:14px;letter-spacing:.08em}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galeri div{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(150deg,#fbcfe8,#f9a8d4 55%,#fde68a)}
+.galeri div:nth-child(3n){background:linear-gradient(150deg,#fde68a,#fbcfe8 60%,#f9a8d4)}
+.rek{font:700 24px system-ui,sans-serif;letter-spacing:.06em;margin:6px 0}
+.penutup .script{font-size:44px;color:#9d174d;margin-top:10px}
+
+/* Cover amplop */
+.cover{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px 28px;position:relative;transition:opacity .6s}
+.cover .names{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(52px,15vw,72px);color:#9d174d;line-height:1.15;margin:14px 0}
+.cover .amp{color:#A16207;font-size:.7em}
+.cover-tgl{font-size:20px;font-weight:600}
+.kepada{margin-top:26px}.penerima{font-size:24px;font-weight:600;margin:4px 0 26px}
+.maaf{font-size:13px;opacity:.65;margin-top:22px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.cover{transition:none}
+}
+
+/* ===== Template: Klasik Elegan (pink-gold) ===== */
+.t-klasik .backdrop{background:radial-gradient(circle at 20% 10%,#fbcfe8,transparent 45%),radial-gradient(circle at 85% 90%,#fde68a,transparent 40%),#FDF2F8}
+.t-klasik .cover{background:linear-gradient(170deg,#FDF2F8,#fff 55%,#fef3c7)}
+.t-klasik .cover::before{content:"";position:absolute;inset:16px;border:1.5px solid #A16207;border-radius:20px;pointer-events:none;opacity:.55}
+
+/* ===== Template: Minimal Modern (hitam-putih, tipografi besar) ===== */
+.t-modern{font-family:"Archivo",system-ui,sans-serif;color:#111}
+.t-modern .backdrop{background:#111}
+.t-modern .phone{background:#fff;box-shadow:none}
+.t-modern .script,.t-modern .cover .names,.t-modern .amp-big{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.t-modern .cover{align-items:flex-start;text-align:left;background:#fff}
+.t-modern .cover .names{color:#111;font-size:clamp(46px,14vw,64px)}
+.t-modern .cover .amp{color:#DB2777}
+.t-modern .kicker{color:#DB2777;font-weight:600}
+.t-modern .sec{text-align:left}.t-modern .h{font-size:38px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.t-modern .orn{display:none}
+.t-modern .btn{background:#111;border-radius:6px}.t-modern .btn.big{box-shadow:none}
+.t-modern .btn.ghost{background:transparent;color:#111}
+.t-modern .card{background:#fff;border:2px solid #111;border-radius:6px;text-align:left}
+.t-modern .mono{border-radius:6px;background:#111;color:#fff;border:0;font-family:"Archivo",sans-serif;font-weight:800}
+.t-modern .mempelai .script{color:#111;font-size:34px}
+.t-modern .count div{background:#111;border-radius:6px}
+.t-modern .galeri div{border-radius:6px;background:linear-gradient(150deg,#111,#444)}
+.t-modern .galeri div:nth-child(3n){background:linear-gradient(150deg,#e5e5e5,#999)}
+.t-modern .penutup .script{color:#111;font-size:36px}
+.t-modern .row{justify-content:flex-start}
+
+/* ===== Template: Botanical (sage/cream, daun SVG) ===== */
+.t-botanical{font-family:"Fraunces",Georgia,serif;color:#33402f}
+.t-botanical .backdrop{background:#e7ecdd}
+.t-botanical .phone{background:#fbf8ef}
+.t-botanical .cover{background:
+  radial-gradient(ellipse 180px 90px at -40px -20px,#b7c9a8 60%,transparent 61%),
+  radial-gradient(ellipse 200px 100px at calc(100% + 50px) -30px,#a3b98f 60%,transparent 61%),
+  radial-gradient(ellipse 190px 95px at -50px calc(100% + 30px),#c9d6b8 60%,transparent 61%),
+  radial-gradient(ellipse 170px 85px at calc(100% + 40px) calc(100% + 20px),#b7c9a8 60%,transparent 61%),#fbf8ef}
+.t-botanical .cover .names{font-family:"Fraunces",serif;font-style:italic;font-weight:600;color:#4a5d3a;font-size:clamp(44px,13vw,60px)}
+.t-botanical .cover .amp{color:#b07d2b}
+.t-botanical .kicker{color:#6b7f57}
+.t-botanical .orn{color:#7d9b63}
+.t-botanical .script{font-family:"Fraunces",serif;font-style:italic}
+.t-botanical .mempelai .script,.t-botanical .penutup .script{color:#4a5d3a}
+.t-botanical .mono{background:#eef2e2;color:#4a5d3a;border-color:#7d9b63;font-family:"Fraunces",serif;font-style:italic}
+.t-botanical .btn{background:#5c7350}.t-botanical .btn.big{box-shadow:0 10px 24px rgba(92,115,80,.35)}
+.t-botanical .btn.ghost{background:transparent;color:#4a5d3a}
+.t-botanical .card{background:#f2f0e2;border-color:#c9d6b8;border-radius:26px 6px 26px 6px}
+.t-botanical .count div{background:#5c7350;border-radius:26px 6px 26px 6px}
+.t-botanical .galeri div{border-radius:26px 6px 26px 6px;background:linear-gradient(150deg,#dbe5c8,#a3b98f 60%,#e8dcc0)}
+.t-botanical .galeri div:nth-child(3n){background:linear-gradient(150deg,#e8dcc0,#c9d6b8 60%,#7d9b63)}

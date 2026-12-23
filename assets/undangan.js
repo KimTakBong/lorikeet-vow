@@ -1,0 +1,151 @@
+(function () {
+  const params = new URLSearchParams(location.hash.slice(1));
+  let d = { ...DEMO };
+  try { if (params.get("d")) d = { ...DEMO, ...decodeData(params.get("d")) }; } catch (e) { /* link rusak: tampilkan demo */ }
+  const penerima = params.get("to") || "";
+  document.body.className = "t-" + (["klasik", "modern", "botanical"].includes(d.template) ? d.template : "klasik") + " locked";
+  document.title = `Undangan ${d.priaPanggilan} & ${d.wanitaPanggilan}`;
+
+  const fmtTgl = (iso) => iso ? new Date(iso + "T00:00:00").toLocaleDateString("id-ID",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+  const fmtJam = (j) => j ? j.replace(":", ".") + " WIB" : "";
+  const mapsUrl = (link, alamat) => /^https:\/\//.test(link || "") ? link
+    : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(alamat || "");
+  const leaf = `<svg class="orn" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12 Q25 2 50 12 T98 12" fill="none" stroke="currentColor"/><circle cx="50" cy="12" r="3" fill="currentColor"/></svg>`;
+
+  function acara(judul, tgl, jam, selesai, tempat, alamat, maps) {
+    if (!tgl && !tempat) return "";
+    return `<div class="card reveal"><h3>${judul}</h3>${leaf}
+      <p class="tgl">${esc(fmtTgl(tgl))}</p>
+      <p>${esc(fmtJam(jam))}${selesai ? " – " + esc(fmtJam(selesai)) : ""}</p>
+      <p class="tempat">${esc(tempat)}</p><p class="alamat">${esc(alamat)}</p>
+      ${alamat || maps ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(mapsUrl(maps, tempat + " " + alamat))}">Lihat Lokasi</a>` : ""}
+    </div>`;
+  }
+
+  const waNum = String(d.waRsvp || "").replace(/\D/g, "").replace(/^0/, "62");
+  const rsvpBtn = (teks) => waNum
+    ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNum}?text=${encodeURIComponent(teks)}">${teks.split(",")[0]}</a>` : "";
+
+  document.getElementById("app").innerHTML = `
+  <section class="cover" id="cover">
+    <p class="kicker">The Wedding of</p>
+    <h1 class="names">${esc(d.priaPanggilan)} <span class="amp">&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
+    <p class="cover-tgl">${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</p>
+    ${leaf}
+    <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
+    <p class="penerima">${esc(penerima || "Tamu Undangan")}</p>
+    <button class="btn big" id="buka" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Buka Undangan</button>
+    <p class="maaf">*Mohon maaf apabila ada kesalahan penulisan nama dan gelar</p>
+  </section>
+
+  <section class="sec reveal">
+    <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+    ${d.kutipan ? `<blockquote>“${esc(d.kutipan)}”${d.sumberKutipan ? `<cite>— ${esc(d.sumberKutipan)}</cite>` : ""}</blockquote>` : ""}
+  </section>
+
+  <section class="sec reveal mempelai">
+    <div class="person"><div class="mono" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}</div>
+      <h2 class="script">${esc(d.pria)}</h2>
+      ${d.ortuPria ? `<p>Putra dari<br>${esc(d.ortuPria)}</p>` : ""}</div>
+    <div class="amp-big" aria-hidden="true">&amp;</div>
+    <div class="person"><div class="mono" aria-hidden="true">${esc((d.wanitaPanggilan || "?")[0])}</div>
+      <h2 class="script">${esc(d.wanita)}</h2>
+      ${d.ortuWanita ? `<p>Putri dari<br>${esc(d.ortuWanita)}</p>` : ""}</div>
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="h">Menghitung Hari</h2>${leaf}
+    <div class="count" role="timer" aria-label="Hitung mundur acara">
+      ${["Hari", "Jam", "Menit", "Detik"].map((u) => `<div><b data-cd="${u}">0</b><span>${u}</span></div>`).join("")}
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="ics" type="button">Simpan ke Kalender</button>
+      <a class="btn ghost" id="gcal" target="_blank" rel="noopener" href="#">Google Calendar</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="h reveal">Waktu &amp; Tempat</h2>
+    ${acara("Akad Nikah", d.akadTanggal, d.akadJam, "", d.akadTempat, d.akadAlamat, d.akadMaps)}
+    ${acara("Resepsi", d.resepsiTanggal, d.resepsiJam, d.resepsiSelesai, d.resepsiTempat, d.resepsiAlamat, d.resepsiMaps)}
+  </section>
+
+  <section class="sec reveal">
+    <h2 class="h">Galeri</h2>${leaf}
+    <div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
+    <p class="note">Foto pasangan tampil di sini pada versi final.</p>
+  </section>
+
+  ${d.rekening ? `<section class="sec reveal">
+    <h2 class="h">Amplop Digital</h2>${leaf}
+    <p>Doa restu Anda adalah hadiah terindah. Bila berkenan memberi tanda kasih:</p>
+    <div class="card"><p class="tempat">${esc(d.bank)}</p>
+      <p class="rek" id="rek">${esc(d.rekening)}</p><p>a.n. ${esc(d.atasNama)}</p>
+      <button class="btn ghost" id="salin-rek" type="button">Salin Nomor</button></div>
+  </section>` : ""}
+
+  <section class="sec reveal">
+    <h2 class="h">Konfirmasi Kehadiran</h2>${leaf}
+    ${waNum ? `<p>Kabari kami lewat WhatsApp ya:</p>
+      <div class="row">${rsvpBtn(`Hadir, insya Allah. Saya ${penerima || ""} akan hadir di pernikahan ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}
+      ${rsvpBtn(`Berhalangan hadir. Mohon maaf, saya ${penerima || ""} belum bisa hadir. Doa terbaik untuk ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}</div>`
+    : `<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>`}
+  </section>
+
+  <section class="sec reveal penutup">
+    ${leaf}
+    <p>Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
+    <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p>Kami yang berbahagia,</p>
+    <h2 class="script">${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</h2>
+    ${d.ortuPria || d.ortuWanita ? `<p class="note">beserta keluarga besar kedua mempelai</p>` : ""}
+  </section>`;
+
+  // Cover: kunci scroll sampai dibuka.
+  document.getElementById("buka").addEventListener("click", () => {
+    document.body.classList.remove("locked");
+    document.getElementById("cover").classList.add("opened");
+    window.scrollTo({ top: innerHeight * 0.92, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+
+  // Countdown ke resepsi (fallback akad).
+  const target = new Date(`${d.resepsiTanggal || d.akadTanggal}T${d.resepsiJam || d.akadJam || "00:00"}:00`);
+  const tick = () => {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const v = { Hari: Math.floor(s / 86400), Jam: Math.floor(s / 3600) % 24, Menit: Math.floor(s / 60) % 60, Detik: s % 60 };
+    document.querySelectorAll("[data-cd]").forEach((el) => (el.textContent = v[el.dataset.cd]));
+  };
+  tick(); setInterval(tick, 1000);
+
+  // Kalender: .ics download + Google Calendar link.
+  const dt = (date) => date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const end = new Date(target.getTime() + 2 * 3600 * 1000);
+  const judul = `Pernikahan ${d.priaPanggilan} & ${d.wanitaPanggilan}`;
+  document.getElementById("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+    encodeURIComponent(judul) + "&dates=" + dt(target) + "/" + dt(end) +
+    "&location=" + encodeURIComponent(d.resepsiTempat + ", " + d.resepsiAlamat);
+  document.getElementById("ics").addEventListener("click", () => {
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:" + Date.now() + "@undangan",
+      "DTSTART:" + dt(target), "DTEND:" + dt(end), "SUMMARY:" + judul,
+      "LOCATION:" + d.resepsiTempat + ", " + d.resepsiAlamat, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "undangan.ics"; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  const salin = document.getElementById("salin-rek");
+  if (salin) salin.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(d.rekening);
+    salin.textContent = "Tersalin ✓"; setTimeout(() => (salin.textContent = "Salin Nomor"), 2000);
+  });
+
+  // Scroll reveal.
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+})();
