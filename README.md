@@ -15,6 +15,10 @@ python3 -m http.server 8000
 
 Test: `node test.mjs`
 
+Live: https://lorikeet-vow.outrageous-scene.workers.dev (Cloudflare Workers
+static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
+`dist/` lalu `CLOUDFLARE_ACCOUNT_ID=<akun Outrageous Scene> wrangler deploy`.
+
 ## Cara kerja
 
 - `index.html` — landing jualan + demo 9 template.
