@@ -167,3 +167,16 @@ input[aria-invalid="true"]{border-color:#dc2626}
   .plan.hot,.plan.hot.reveal,.plan.hot.reveal.in{transform:scale(1.04)}
   .tpl-names::after{display:none}
 }
+
+/* ===== Desktop lebar: container 1240px ===== */
+@media(min-width:900px){
+  .nav{padding-inline:max(5vw,calc((100vw - 1240px)/2))}
+  .hero-inner{max-width:calc(1240px + 10vw)}
+  .hero h1{font-size:clamp(72px,7.5vw,112px)}
+  .wrap{max-width:calc(1240px + 10vw)}
+  .wrap.alt>*{max-width:calc(1240px + 10vw)}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .harga{grid-template-columns:repeat(3,1fr)}
+  .builder{max-width:calc(1240px + 10vw);grid-template-columns:1fr 420px}
+  .tpl-pick{grid-template-columns:1fr 1fr}
+}

@@ -359,3 +359,60 @@ body.locked .bottomnav{display:none}
   .t-editorial .ed-hero,.t-editorial .marquee-track{animation:none}
   .t-editorial .ed-galeri img{transition:none}
 }
+
+/* ===== Tablet & desktop: undangan melebar, bukan kolom HP =====
+   Konten dibatasi ~1180px lewat padding-inline; cover/full-bleed/marquee
+   tetap selebar viewport. Mobile <768px tidak disentuh. */
+@media(min-width:768px){
+  .phone{max-width:760px}
+  .phone .sec{padding:80px 56px}
+  .phone .cover .names{font-size:clamp(68px,11vw,92px)}
+  .mempelai{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
+  .amp-big{margin:0}
+  #acara{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+  #acara .h{grid-column:1/-1}
+  #acara .card{margin:0}
+  .galeri{grid-template-columns:repeat(3,1fr)}
+  .t-editorial .ed-galeri{columns:3}
+  blockquote{max-width:680px;margin-inline:auto}
+}
+@media(min-width:900px){
+  .phone{max-width:none;margin:0;border-radius:0;box-shadow:none;overflow:visible}
+  .phone .sec{padding:104px max(48px,calc((100vw - 1180px)/2))}
+  .h{font-size:44px}
+  .phone .cover{padding-inline:max(48px,calc((100vw - 1180px)/2))}
+  .phone .cover .names{font-size:clamp(88px,9vw,132px)}
+  .cover-tgl{font-size:23px}
+  .penerima{font-size:30px}
+  blockquote{max-width:840px;font-size:24px}
+  .mempelai{gap:56px}
+  .phone .mempelai .script{font-size:56px}
+  .mono{width:118px;height:118px;font-size:60px}
+  .count{max-width:920px;margin-inline:auto;gap:16px}
+  .count div{flex:1;padding:26px 8px}
+  .count b{font-size:44px}
+  #acara{gap:28px}
+  .card{padding:40px 36px}
+  .sec .card{max-width:680px;margin-inline:auto}
+  #acara .card{max-width:none;margin:0}
+  .galeri{gap:16px}
+  .phone .penutup .script{font-size:64px}
+  .bottomnav{bottom:22px}
+  /* Album: cover rasa desktop, art di kiri */
+  .t-album .album-art{width:360px;margin-left:0;align-self:flex-start}
+  /* Editorial: sampul majalah selebar layar */
+  .t-editorial .cover .names{font-size:clamp(110px,11vw,168px)}
+  .t-editorial .ed-topbar{left:max(48px,calc((100vw - 1180px)/2));right:max(48px,calc((100vw - 1180px)/2));top:26px}
+  .t-editorial .h{font-size:clamp(48px,4.6vw,64px)}
+  .t-editorial blockquote{font-size:34px;max-width:900px;margin-inline:0}
+  .t-editorial .ed-fullbleed{height:92dvh}
+  .t-editorial .ed-fb-date{left:max(48px,calc((100vw - 1180px)/2));font-size:clamp(72px,7vw,104px);bottom:92px}
+  .t-editorial .ed-fb-cap{left:max(48px,calc((100vw - 1180px)/2));bottom:52px}
+  .t-editorial .mempelai .script{font-size:clamp(52px,4.6vw,72px)}
+  .t-editorial .count{max-width:none}
+  .t-editorial .count b{font-size:clamp(64px,6vw,92px)}
+  .t-editorial .ed-galeri{columns:4;column-gap:14px}
+  .t-editorial .ed-galeri figure{margin-bottom:14px}
+  .t-editorial .penutup{padding:150px max(48px,calc((100vw - 1180px)/2))}
+  .t-editorial .penutup .script{font-size:clamp(64px,6vw,88px)}
+}
