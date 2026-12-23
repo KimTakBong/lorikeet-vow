@@ -84,7 +84,7 @@ function esc(s) {
 }
 
 function inviteUrl(base, data, penerima) {
-  return `${base}undangan.html#d=${encodeData(data)}&to=${encodeURIComponent(penerima || "")}`;
+  return `${base}undangan#d=${encodeData(data)}&to=${encodeURIComponent(penerima || "")}`;
 }
 
 if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, MUSIK_PRESETS, parseYouTubeId, encodeData, decodeData, esc, inviteUrl };

@@ -1,10 +1,4 @@
-(function () {
-  // Preview builder cuma ganti hash iframe: tanpa ini tampilan tidak update.
-  addEventListener("hashchange", () => location.reload());
-  const params = new URLSearchParams(location.hash.slice(1));
-  let d = { ...DEMO };
-  try { if (params.get("d")) d = { ...DEMO, ...decodeData(params.get("d")) }; } catch (e) { /* link rusak: tampilkan demo */ }
-  const penerima = params.get("to") || "";
+function mulai(d, penerima) {
   const tpl = TEMPLATE_IDS.includes(d.template) ? d.template : "klasik";
   document.body.className = "t-" + tpl + " locked";
   document.title = `Undangan ${d.priaPanggilan} & ${d.wanitaPanggilan}`;
@@ -259,4 +253,29 @@
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-})();
+}
+
+// Dua sumber data: short link /i/<slug>?to=Nama (dari D1 lewat API) atau
+// link lama format hash /undangan#d=...&to=Nama (tetap jalan).
+const slug = location.pathname.match(/^\/i\/([a-z0-9-]+)$/)?.[1];
+if (slug) {
+  const penerima = new URLSearchParams(location.search).get("to") || "";
+  fetch(`/api/undangan/${slug}`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(({ data }) => mulai({ ...DEMO, ...data }, penerima))
+    .catch(() => {
+      document.body.className = "t-klasik";
+      document.getElementById("app").innerHTML =
+        `<section class="sec" style="padding-top:20vh;text-align:center">
+           <h2>Undangan tidak ditemukan</h2>
+           <p>Link-nya mungkin salah ketik atau sudah tidak aktif.</p>
+           <p><a href="/">Ke Lorikeet Vow</a></p></section>`;
+    });
+} else {
+  // Preview builder cuma ganti hash iframe: tanpa ini tampilan tidak update.
+  addEventListener("hashchange", () => location.reload());
+  const params = new URLSearchParams(location.hash.slice(1));
+  let d = { ...DEMO };
+  try { if (params.get("d")) d = { ...DEMO, ...decodeData(params.get("d")) }; } catch (e) { /* link rusak: tampilkan demo */ }
+  mulai(d, params.get("to") || "");
+}

@@ -3,7 +3,8 @@
 Bagian dari suite **Lorikeet** (Flow · Sell · Publish · Engage · **Vow**).
 
 MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (Editorial Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
-Static HTML/CSS/JS vanilla, tanpa build step, tanpa dependency, tanpa backend.
+Static HTML/CSS/JS vanilla tanpa build step/dependency + Cloudflare Worker
+tipis (`src/worker.js`) buat short link undangan di D1.
 
 ## Jalanin lokal
 
@@ -16,18 +17,27 @@ python3 -m http.server 8000
 Test: `node test.mjs`
 
 Live: https://lorikeet-vow.outrageous-scene.workers.dev (Cloudflare Workers
-static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
-`dist/` lalu `CLOUDFLARE_ACCOUNT_ID=<akun Outrageous Scene> wrangler deploy`.
+static assets + D1 `lorikeet-vow`, akun Outrageous Scene). Deploy ulang:
+salin file site ke `dist/`, lalu
+`CLOUDFLARE_ACCOUNT_ID=<akun Outrageous Scene> wrangler deploy`.
+Schema D1: `schema.sql` (apply: `wrangler d1 execute lorikeet-vow --remote --file=schema.sql`).
+URL bersih semua: `/`, `/builder`, `/undangan`, `/i/<slug>` — URL lama
+ber-`.html` di-redirect 301 Worker ke versi bersihnya.
 
 ## Cara kerja
 
 - `index.html` — landing jualan editorial (hero foto, animasi reveal/marquee,
   price list 3 tier) + demo 10 template.
-- `builder.html` — form data pasangan + daftar tamu, live preview, hasil link per tamu
-  (salin / share WhatsApp). Musik latar: tanpa musik / 6 preset / link YouTube
-  sendiri (watch/youtu.be/shorts/music), bisa didengarkan dulu di builder.
-- `undangan.html` — halaman undangan tamu. Data di-encode di URL hash (`#d=...&to=Nama`),
-  jadi link langsung jalan tanpa database. Nama tamu tampil di cover.
+- `/builder` — form data pasangan + daftar tamu, live preview, hasil link
+  PENDEK per tamu (`/i/raka-sinta-x7k2?to=Nama+Tamu`, salin / share WhatsApp).
+  Musik latar: tanpa musik / 6 preset / link YouTube sendiri
+  (watch/youtu.be/shorts/music), bisa didengarkan dulu di builder.
+- `/i/<slug>` — undangan tersimpan di D1 (satu baris per undangan, ditulis
+  sekali saat link dibuat; TIDAK ada write per pageview — quota D1 bersama
+  akun 100k rows written/hari). Nama tamu dari `?to=`, tampil di cover.
+  API: `POST /api/undangan` (validasi ketat, payload maks 32KB),
+  `GET /api/undangan/<slug>`. Link lama format hash `/undangan#d=...&to=Nama`
+  tetap jalan dan jadi fallback kalau API gagal.
 - 10 template beda bahasa desain: Editorial Premium (flagship, ditulis sendiri:
   sampul majalah foto full-bleed Unsplash, marquee hashtag, parallax, galeri
   masonry foto asli), Klasik Elegan, Minimal Modern, Botanical (ditulis sendiri)
@@ -48,8 +58,10 @@ upload MP3 — audio tidak pernah diunduh/diekstrak.
 
 ## Shortcut MVP (sengaja)
 
-- Data di URL → link panjang, tidak ada link pendek, RSVP/ucapan tidak tersimpan
-  (RSVP diarahkan ke WhatsApp pasangan).
+- RSVP/ucapan tidak tersimpan (RSVP diarahkan ke WhatsApp pasangan).
+- Undangan tersimpan belum bisa diedit setelah link dibuat (buat link baru).
+- Endpoint buat undangan publik: validasi + cap payload saja, belum ada
+  rate-limit/captcha — pantau spam sebelum promosi besar.
 - Upgrade saat jualan beneran: Cloudflare Workers + D1 untuk link pendek
   (`/u/abc123`), RSVP & ucapan tersimpan, foto pasangan asli.
 - Nomor WhatsApp admin di landing masih placeholder — cari `TODO` di `index.html`.

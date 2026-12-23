@@ -15,7 +15,7 @@ assert.equal(esc("Rina & Partner"), "Rina &amp; Partner");
 
 // Link per penerima membawa nama ter-encode.
 const url = inviteUrl("https://contoh.id/", DEMO, "Keluarga H. Ahmad & Istri");
-assert.ok(url.startsWith("https://contoh.id/undangan.html#d="));
+assert.ok(url.startsWith("https://contoh.id/undangan#d="));
 assert.ok(url.includes("&to=Keluarga%20H.%20Ahmad%20%26%20Istri"));
 
 // Registry template: id unik, tiap id punya tema CSS + kartu landing + swatch builder.
@@ -52,8 +52,21 @@ assert.equal(parseYouTubeId(undefined), null);
 for (const href of ["https://lorikeet-vow.outrageous-scene.workers.dev/builder",
   "https://lorikeet-vow.outrageous-scene.workers.dev/builder.html"])
   assert.ok(inviteUrl(new URL(".", href).href, DEMO, "Budi")
-    .startsWith("https://lorikeet-vow.outrageous-scene.workers.dev/undangan.html#d="), href);
+    .startsWith("https://lorikeet-vow.outrageous-scene.workers.dev/undangan#d="), href);
 assert.ok(readFileSync("./assets/builder.js", "utf8").includes('new URL(".", location.href)'),
   "builder.js harus hitung base dari direktori URL (clean-URL aman)");
 
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL`);
+// Short link: slug nama pasangan + kode acak, validasi data server.
+const { slugify, makeSlug, validateData } = await import("./src/worker.js");
+assert.equal(slugify("Raka Pradana!"), "raka-pradana");
+assert.equal(makeSlug(DEMO, () => "x7k2"), "raka-sinta-x7k2");
+assert.match(makeSlug(DEMO), /^raka-sinta-[a-z0-9]{4}$/);
+assert.equal(validateData(DEMO).template, "editorial");
+assert.equal(validateData({ ...DEMO, template: "ngawur" }), null);
+assert.equal(validateData({ ...DEMO, priaPanggilan: "" }), null);
+assert.equal(validateData({ ...DEMO, musik: "bukan-id" }), null);
+assert.equal(validateData({ ...DEMO, kutipan: "x".repeat(2001) }), null);
+assert.equal(validateData("bukan objek"), null);
+assert.equal(validateData({ ...DEMO, jahat: "<script>" }).jahat, undefined);
+
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi short link`);

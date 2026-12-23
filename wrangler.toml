@@ -1,5 +1,16 @@
 name = "lorikeet-vow"
+main = "src/worker.js"
 compatibility_date = "2026-12-21"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+# Worker atur routing: API short link, /i/<slug>, halaman bersih, dan
+# redirect URL lama ber-.html (301). Asset lain diteruskan apa adanya.
+run_worker_first = true
+html_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lorikeet-vow"
+database_id = "8ad44cbc-48a4-4f50-9694-8e527a7ba60e"

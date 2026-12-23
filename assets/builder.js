@@ -97,7 +97,7 @@
   cekMusik();
   refresh();
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = document.getElementById("error");
     if (!cekMusik()) { form.elements.musikUrl.focus(); return; }
@@ -112,7 +112,24 @@
     err.hidden = true;
     const data = read();
     const guests = form.elements.penerima.value.split("\n").map((s) => s.trim()).filter(Boolean);
-    const links = guests.map((nama) => ({ nama, url: inviteUrl(base, data, nama) }));
+    // Link pendek dari server (slug tersimpan di D1); API gagal -> error
+    // jelas + fallback link panjang format hash, jangan diam-diam gagal.
+    let links;
+    try {
+      const r = await fetch("/api/undangan", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ data }),
+      });
+      const hasil = await r.json().catch(() => ({}));
+      if (!r.ok || !hasil.slug) throw new Error(hasil.error || `Server error ${r.status}`);
+      links = guests.map((nama) => ({
+        nama, url: `${base}i/${hasil.slug}?to=${encodeURIComponent(nama)}`,
+      }));
+    } catch (ex) {
+      err.textContent = `Link pendek gagal dibuat (${ex.message}). Di bawah ini link panjang cadangan — tetap bisa dipakai.`;
+      err.hidden = false;
+      links = guests.map((nama) => ({ nama, url: inviteUrl(base, data, nama) }));
+    }
 
     document.getElementById("links").innerHTML = links.map(({ nama, url }) => `
       <li><div><b>${esc(nama)}</b><small>${esc(url)}</small></div>
