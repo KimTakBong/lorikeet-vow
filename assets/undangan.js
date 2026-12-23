@@ -1,4 +1,6 @@
 (function () {
+  // Preview builder cuma ganti hash iframe: tanpa ini tampilan tidak update.
+  addEventListener("hashchange", () => location.reload());
   const params = new URLSearchParams(location.hash.slice(1));
   let d = { ...DEMO };
   try { if (params.get("d")) d = { ...DEMO, ...decodeData(params.get("d")) }; } catch (e) { /* link rusak: tampilkan demo */ }

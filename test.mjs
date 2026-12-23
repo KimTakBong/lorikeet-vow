@@ -47,4 +47,13 @@ for (const [id, nama] of MUSIK_PRESETS) {
 assert.equal(decodeData(encodeData({ ...DEMO, musik: "viW0M5R2BLo" })).musik, "viW0M5R2BLo");
 assert.equal(parseYouTubeId(undefined), null);
 
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube`);
+// Regresi preview putih: Cloudflare clean-URL /builder (tanpa .html) —
+// base builder harus tetap direktori root, bukan ".../builder" nempel.
+for (const href of ["https://lorikeet-vow.outrageous-scene.workers.dev/builder",
+  "https://lorikeet-vow.outrageous-scene.workers.dev/builder.html"])
+  assert.ok(inviteUrl(new URL(".", href).href, DEMO, "Budi")
+    .startsWith("https://lorikeet-vow.outrageous-scene.workers.dev/undangan.html#d="), href);
+assert.ok(readFileSync("./assets/builder.js", "utf8").includes('new URL(".", location.href)'),
+  "builder.js harus hitung base dari direktori URL (clean-URL aman)");
+
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL`);

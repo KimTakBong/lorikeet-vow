@@ -1,7 +1,9 @@
 (function () {
   const form = document.getElementById("form");
   const preview = document.getElementById("preview");
-  const base = location.href.replace(/builder\.html.*$/, "");
+  // Cloudflare clean-URL: /builder.html redirect ke /builder, jadi base
+  // harus dari direktori URL sekarang, bukan potong ".html" (preview 404).
+  const base = new URL(".", location.href).href;
 
   document.getElementById("tpl-pick").innerHTML = TEMPLATES.map(([id, nama], i) =>
     `<label><input type="radio" name="template" value="${id}"${i === 0 ? " checked" : ""}><span class="sw sw-${id}"></span>${nama}</label>`).join("");
