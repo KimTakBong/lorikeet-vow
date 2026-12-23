@@ -2,7 +2,7 @@
 
 Bagian dari suite **Lorikeet** (Flow · Sell · Publish · Engage · **Vow**).
 
-MVP website jualan undangan pernikahan online: **Rp100.000/pasangan**, desain custom harga chat admin.
+MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (Editorial Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
 Static HTML/CSS/JS vanilla, tanpa build step, tanpa dependency, tanpa backend.
 
 ## Jalanin lokal
@@ -21,15 +21,17 @@ static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
 
 ## Cara kerja
 
-- `index.html` — landing jualan + demo 9 template.
+- `index.html` — landing jualan editorial (hero foto, animasi reveal/marquee,
+  price list 3 tier) + demo 10 template.
 - `builder.html` — form data pasangan + daftar tamu, live preview, hasil link per tamu
   (salin / share WhatsApp).
 - `undangan.html` — halaman undangan tamu. Data di-encode di URL hash (`#d=...&to=Nama`),
   jadi link langsung jalan tanpa database. Nama tamu tampil di cover.
-- 9 template beda bahasa desain: Klasik Elegan, Minimal Modern, Botanical
-  (ditulis sendiri) + Ulems Klasik, Mauve Romantis, Album Musik, Korea Minimal,
-  Rustic Floral, Sinema Malam (adaptasi open source MIT — atribusi di
-  `THIRD-PARTY.md`). Registry template satu sumber di `assets/data.js`
+- 10 template beda bahasa desain: Editorial Premium (flagship, ditulis sendiri:
+  sampul majalah foto full-bleed Unsplash, marquee hashtag, parallax, galeri
+  masonry foto asli), Klasik Elegan, Minimal Modern, Botanical (ditulis sendiri)
+  + Ulems Klasik, Mauve Romantis, Album Musik, Korea Minimal, Rustic Floral,
+  Sinema Malam (adaptasi open source MIT — atribusi di `THIRD-PARTY.md`). Registry template satu sumber di `assets/data.js`
   (`TEMPLATES`): landing, builder, dan undangan membaca dari situ.
 
 ## Shortcut MVP (sengaja)
@@ -39,4 +41,5 @@ static assets, akun Outrageous Scene). Deploy ulang: salin file site ke
 - Upgrade saat jualan beneran: Cloudflare Workers + D1 untuk link pendek
   (`/u/abc123`), RSVP & ucapan tersimpan, foto pasangan asli, musik.
 - Nomor WhatsApp admin di landing masih placeholder — cari `TODO` di `index.html`.
-- Galeri masih placeholder gradient; foto pasangan menyusul di versi berbayar/backend.
+- Galeri Editorial Premium memakai foto contoh Unsplash; template lain masih
+  placeholder gradient. Foto pasangan asli menyusul di versi berbayar/backend.

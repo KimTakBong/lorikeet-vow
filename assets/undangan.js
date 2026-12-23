@@ -14,6 +14,14 @@
     : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(alamat || "");
   const leaf = `<svg class="orn" viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12 Q25 2 50 12 T98 12" fill="none" stroke="currentColor"/><circle cx="50" cy="12" r="3" fill="currentColor"/></svg>`;
 
+  // Editorial Premium (flagship, ditulis sendiri): foto Unsplash, pola sampul
+  // majalah. Foto contoh — pasangan final mengganti dengan foto mereka.
+  const ed = tpl === "editorial";
+  const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+  const bersih = (s) => String(s || "").replace(/[^A-Za-z0-9]/g, "");
+  const hashtag = "#" + bersih(d.priaPanggilan) + bersih(d.wanitaPanggilan) + "Sah";
+  const tglBesar = (d.resepsiTanggal || d.akadTanggal || "").split("-").reverse().join(" · ");
+
   function acara(judul, tgl, jam, selesai, tempat, alamat, maps) {
     if (!tgl && !tempat) return "";
     return `<div class="card reveal"><h3>${judul}</h3>${leaf}
@@ -25,11 +33,13 @@
   }
 
   const waNum = String(d.waRsvp || "").replace(/\D/g, "").replace(/^0/, "62");
-  const rsvpBtn = (teks) => waNum
-    ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNum}?text=${encodeURIComponent(teks)}">${teks.split(",")[0]}</a>` : "";
+  const rsvpBtn = (label, teks) => waNum
+    ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNum}?text=${encodeURIComponent(teks)}">${label}</a>` : "";
 
   document.getElementById("app").innerHTML = `
   <section class="cover" id="cover">
+    ${ed ? `<img class="ed-hero" src="${foto("1537633552985-df8429e8048b", 1000)}" alt="Pasangan pengantin di tepi pantai" fetchpriority="high">
+    <p class="ed-topbar"><span>The Wedding Issue</span><span>${esc(tglBesar)}</span></p>` : ""}
     ${tpl === "album" ? `<div class="album-art" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}&amp;${esc((d.wanitaPanggilan || "?")[0])}</div>` : ""}
     <p class="kicker">The Wedding of</p>
     <h1 class="names">${esc(d.priaPanggilan)} <span class="amp">&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
@@ -41,13 +51,22 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
       Buka Undangan</button>
     <p class="maaf">*Mohon maaf apabila ada kesalahan penulisan nama dan gelar</p>
+    ${ed ? `<p class="ed-hashtag">${esc(hashtag)}</p>` : ""}
   </section>
+
+  ${ed ? `<div class="marquee" aria-hidden="true"><div class="marquee-track">${`<span>${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</span><span class="mq-dot">✦</span><span>${esc(hashtag)}</span><span class="mq-dot">✦</span>`.repeat(4)}</div></div>` : ""}
 
   <section class="sec reveal">
     <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
     <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
     ${d.kutipan ? `<blockquote>“${esc(d.kutipan)}”${d.sumberKutipan ? `<cite>— ${esc(d.sumberKutipan)}</cite>` : ""}</blockquote>` : ""}
   </section>
+
+  ${ed ? `<section class="ed-fullbleed plx reveal">
+    <img src="${foto("1519741497674-611481863552", 1000)}" alt="Buket bunga pengantin diterpa cahaya matahari" loading="lazy">
+    <p class="ed-fb-date">${esc(tglBesar)}</p>
+    <p class="ed-fb-cap">Save the date</p>
+  </section>` : ""}
 
   <section class="sec reveal mempelai" id="mempelai">
     <div class="person"><div class="mono" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}</div>
@@ -78,8 +97,20 @@
 
   <section class="sec reveal" id="galeri">
     <h2 class="h">Galeri</h2>${leaf}
-    <div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
-    <p class="note">Foto pasangan tampil di sini pada versi final.</p>
+    ${ed ? `<div class="galeri ed-galeri">
+      ${[["1583939003579-730e3918a45a", "Pasangan berciuman di tengah taburan confetti"],
+         ["1465495976277-4387d4b0b4c6", "Tangan pasangan dengan cincin dan buket"],
+         ["1511285560929-80b456fea0bc", "Pasangan melepas balon di pesta pernikahan"],
+         ["1529634806980-85c3dd6d34ac", "Tangan mempelai dengan cincin kawin"],
+         ["1591604466107-ec97de577aff", "Pasangan pengantin di tepi danau"],
+         ["1469371670807-013ccf25f16a", "Lorong pernikahan dengan rangkaian bunga"],
+         ["1519225421980-715cb0215aed", "Meja resepsi dengan dekorasi bunga"],
+         ["1606800052052-a08af7148866", "Sepasang cincin kawin emas"]]
+        .map(([id, alt]) => `<figure class="reveal"><img src="${foto(id, 700)}" alt="${alt}" loading="lazy"></figure>`).join("")}
+    </div>
+    <p class="note">Foto contoh — diganti foto kalian di versi final.</p>`
+    : `<div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
+    <p class="note">Foto pasangan tampil di sini pada versi final.</p>`}
   </section>
 
   ${d.rekening ? `<section class="sec reveal">
@@ -93,12 +124,13 @@
   <section class="sec reveal">
     <h2 class="h">Konfirmasi Kehadiran</h2>${leaf}
     ${waNum ? `<p>Kabari kami lewat WhatsApp ya:</p>
-      <div class="row">${rsvpBtn(`Hadir, insya Allah. Saya ${penerima || ""} akan hadir di pernikahan ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}
-      ${rsvpBtn(`Berhalangan hadir. Mohon maaf, saya ${penerima || ""} belum bisa hadir. Doa terbaik untuk ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}</div>`
+      <div class="row">${rsvpBtn("Hadir", `Hadir, insya Allah. Saya ${penerima || ""} akan hadir di pernikahan ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}
+      ${rsvpBtn("Berhalangan", `Berhalangan hadir. Mohon maaf, saya ${penerima || ""} belum bisa hadir. Doa terbaik untuk ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}</div>`
     : `<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>`}
   </section>
 
   <section class="sec reveal penutup" id="penutup">
+    ${ed ? `<img class="ed-penutup-bg" src="${foto("1532712938310-34cb3982ef74", 1000)}" alt="" aria-hidden="true" loading="lazy">` : ""}
     ${leaf}
     <p>Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
     <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
@@ -152,6 +184,22 @@
     await navigator.clipboard.writeText(d.rekening);
     salin.textContent = "Tersalin ✓"; setTimeout(() => (salin.textContent = "Salin Nomor"), 2000);
   });
+
+  // Parallax halus foto full-bleed (editorial), mati saat reduced-motion.
+  if (ed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const imgs = document.querySelectorAll(".plx img");
+    let ticking = false;
+    const geser = () => {
+      imgs.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        const off = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        img.style.transform = `translateY(${(-off * 36).toFixed(1)}px) scale(1.18)`;
+      });
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(geser); } }, { passive: true });
+    geser();
+  }
 
   // Scroll reveal.
   const io = new IntersectionObserver((es) => es.forEach((e) => {

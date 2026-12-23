@@ -4,6 +4,7 @@
 // Registry template: satu sumber buat landing, builder, dan validasi undangan.
 // Template adaptasi open source MIT: atribusi lengkap di THIRD-PARTY.md.
 const TEMPLATES = [
+  ["editorial", "Editorial Premium", "Sampul majalah: foto full-bleed, tipografi raksasa, marquee hashtag, galeri foto asli."],
   ["klasik", "Klasik Elegan", "Pink & gold, huruf script romantis, bingkai emas."],
   ["modern", "Minimal Modern", "Hitam-putih, tipografi besar, tegas dan kekinian."],
   ["botanical", "Botanical", "Sage & cream, ornamen daun, tenang dan alami."],
@@ -17,7 +18,7 @@ const TEMPLATES = [
 const TEMPLATE_IDS = TEMPLATES.map((t) => t[0]);
 
 const DEMO = {
-  template: "klasik",
+  template: "editorial",
   pria: "Raka Pradana", priaPanggilan: "Raka",
   wanita: "Sinta Maharani", wanitaPanggilan: "Sinta",
   ortuPria: "Bapak H. Bambang Pradana & Ibu Hj. Ratna Pradana",

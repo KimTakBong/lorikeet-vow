@@ -1,6 +1,12 @@
 # Third-Party
 
-Template Klasik Elegan, Minimal Modern, dan Botanical ditulis sendiri.
+Template Editorial Premium (flagship), Klasik Elegan, Minimal Modern, dan
+Botanical ditulis sendiri. Editorial Premium terinspirasi pola umum undangan
+premium (sampul foto full-bleed, nama tamu di cover, hashtag pasangan,
+marquee, parallax) tanpa menyalin kode/desain/foto/musik dari situs mana pun;
+riset GitHub 24 Des 2026 tidak menemukan kandidat editorial berlisensi
+permisif yang layak diadaptasi (yang bersih lisensinya stack platform/Vue,
+yang bahasanya dekat tidak berlisensi), jadi dibangun original.
 Enam template berikut adalah adaptasi bahasa desain/layout dari proyek open
 source berlisensi MIT (lisensi diverifikasi dari file LICENSE di repo asal,
 23 Des 2026), dirender ulang dari data builder Lorikeet Vow. Tidak ada foto,
@@ -19,10 +25,20 @@ placeholder gradient/SVG sendiri.
 Inspirasi pola UX lain yang dipelajari tanpa menyalin kode/aset:
 juw12/undanu (MIT).
 
-Font dari Google Fonts (Great Vibes, Cormorant Infant, Archivo, Fraunces,
-Sacramento, Josefin Sans, Rouge Script, Raleway, Inter, Montserrat, Allura,
-Noto Serif KR, Playfair Display, Cormorant Garamond) — SIL Open Font License,
-dimuat via CDN Google Fonts.
+Font dari Google Fonts (Great Vibes, Cormorant Infant, Cormorant, Archivo,
+Fraunces, Sacramento, Josefin Sans, Rouge Script, Raleway, Inter, Montserrat,
+Allura, Noto Serif KR, Playfair Display, Cormorant Garamond) — SIL Open Font
+License, dimuat via CDN Google Fonts.
+
+Foto contoh Editorial Premium + hero landing dari Unsplash
+(images.unsplash.com, Unsplash License — bebas dipakai termasuk komersial,
+atribusi tidak wajib tapi dicatat di sini): photo-1537633552985-df8429e8048b,
+photo-1519741497674-611481863552, photo-1583939003579-730e3918a45a,
+photo-1465495976277-4387d4b0b4c6, photo-1511285560929-80b456fea0bc,
+photo-1529634806980-85c3dd6d34ac, photo-1591604466107-ec97de577aff,
+photo-1469371670807-013ccf25f16a, photo-1519225421980-715cb0215aed,
+photo-1606800052052-a08af7148866, photo-1532712938310-34cb3982ef74.
+Foto ini contoh/demo; undangan final memakai foto pasangan sendiri.
 
 ## Teks lisensi MIT (berlaku untuk keenam repo di atas, dengan copyright
 masing-masing seperti tabel)
