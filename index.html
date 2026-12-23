@@ -44,7 +44,7 @@
   <div class="grid harga">
     <div class="plan hot"><p class="tag">Paling Laris</p><h3>Template Pilihan</h3>
       <p class="rp">Rp100.000<span>/pasangan</span></p>
-      <ul><li>3 desain premium siap pakai</li><li>Link personal per tamu, tanpa batas</li>
+      <ul><li>9 desain premium siap pakai</li><li>Link personal per tamu, tanpa batas</li>
       <li>Countdown + simpan ke kalender</li><li>Amplop digital &amp; RSVP WhatsApp</li>
       <li>Revisi data sepuasnya sebelum disebar</li></ul>
       <a class="btn" href="builder.html">Buat Sekarang</a></div>
@@ -64,12 +64,7 @@
 </footer>
 <script src="assets/data.js"></script>
 <script>
-  const T = [
-    ["klasik", "Klasik Elegan", "Pink & gold, huruf script romantis, bingkai emas."],
-    ["modern", "Minimal Modern", "Hitam-putih, tipografi besar, tegas dan kekinian."],
-    ["botanical", "Botanical", "Sage & cream, ornamen daun, tenang dan alami."],
-  ];
-  document.getElementById("templates").innerHTML = T.map(([id, nama, desc]) => `
+  document.getElementById("templates").innerHTML = TEMPLATES.map(([id, nama, desc]) => `
     <a class="tpl tpl-${id}" href="${inviteUrl("", { ...DEMO, template: id }, "Budi Santoso")}">
       <span class="tpl-names">Raka &amp; Sinta</span>
       <span class="tpl-meta"><b>${nama}</b><small>${desc}</small><small class="lihat">Lihat demo →</small></span>

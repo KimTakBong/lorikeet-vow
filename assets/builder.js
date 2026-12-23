@@ -3,6 +3,9 @@
   const preview = document.getElementById("preview");
   const base = location.href.replace(/builder\.html.*$/, "");
 
+  document.getElementById("tpl-pick").innerHTML = TEMPLATES.map(([id, nama], i) =>
+    `<label><input type="radio" name="template" value="${id}"${i === 0 ? " checked" : ""}><span class="sw sw-${id}"></span>${nama}</label>`).join("");
+
   // Prefill contoh biar langsung kelihatan bentuknya; user tinggal ganti.
   for (const [k, v] of Object.entries(DEMO)) {
     const el = form.elements[k];

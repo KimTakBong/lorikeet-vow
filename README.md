@@ -17,13 +17,16 @@ Test: `node test.mjs`
 
 ## Cara kerja
 
-- `index.html` — landing jualan + demo 3 template.
+- `index.html` — landing jualan + demo 9 template.
 - `builder.html` — form data pasangan + daftar tamu, live preview, hasil link per tamu
   (salin / share WhatsApp).
 - `undangan.html` — halaman undangan tamu. Data di-encode di URL hash (`#d=...&to=Nama`),
   jadi link langsung jalan tanpa database. Nama tamu tampil di cover.
-- 3 template beda bahasa desain: Klasik Elegan (pink-gold script), Minimal Modern
-  (hitam-putih tipografi besar), Botanical (sage/cream daun).
+- 9 template beda bahasa desain: Klasik Elegan, Minimal Modern, Botanical
+  (ditulis sendiri) + Ulems Klasik, Mauve Romantis, Album Musik, Korea Minimal,
+  Rustic Floral, Sinema Malam (adaptasi open source MIT — atribusi di
+  `THIRD-PARTY.md`). Registry template satu sumber di `assets/data.js`
+  (`TEMPLATES`): landing, builder, dan undangan membaca dari situ.
 
 ## Shortcut MVP (sengaja)
 

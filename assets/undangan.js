@@ -3,7 +3,8 @@
   let d = { ...DEMO };
   try { if (params.get("d")) d = { ...DEMO, ...decodeData(params.get("d")) }; } catch (e) { /* link rusak: tampilkan demo */ }
   const penerima = params.get("to") || "";
-  document.body.className = "t-" + (["klasik", "modern", "botanical"].includes(d.template) ? d.template : "klasik") + " locked";
+  const tpl = TEMPLATE_IDS.includes(d.template) ? d.template : "klasik";
+  document.body.className = "t-" + tpl + " locked";
   document.title = `Undangan ${d.priaPanggilan} & ${d.wanitaPanggilan}`;
 
   const fmtTgl = (iso) => iso ? new Date(iso + "T00:00:00").toLocaleDateString("id-ID",
@@ -29,6 +30,7 @@
 
   document.getElementById("app").innerHTML = `
   <section class="cover" id="cover">
+    ${tpl === "album" ? `<div class="album-art" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}&amp;${esc((d.wanitaPanggilan || "?")[0])}</div>` : ""}
     <p class="kicker">The Wedding of</p>
     <h1 class="names">${esc(d.priaPanggilan)} <span class="amp">&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
     <p class="cover-tgl">${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</p>
@@ -47,7 +49,7 @@
     ${d.kutipan ? `<blockquote>“${esc(d.kutipan)}”${d.sumberKutipan ? `<cite>— ${esc(d.sumberKutipan)}</cite>` : ""}</blockquote>` : ""}
   </section>
 
-  <section class="sec reveal mempelai">
+  <section class="sec reveal mempelai" id="mempelai">
     <div class="person"><div class="mono" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}</div>
       <h2 class="script">${esc(d.pria)}</h2>
       ${d.ortuPria ? `<p>Putra dari<br>${esc(d.ortuPria)}</p>` : ""}</div>
@@ -68,13 +70,13 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="acara">
     <h2 class="h reveal">Waktu &amp; Tempat</h2>
     ${acara("Akad Nikah", d.akadTanggal, d.akadJam, "", d.akadTempat, d.akadAlamat, d.akadMaps)}
     ${acara("Resepsi", d.resepsiTanggal, d.resepsiJam, d.resepsiSelesai, d.resepsiTempat, d.resepsiAlamat, d.resepsiMaps)}
   </section>
 
-  <section class="sec reveal">
+  <section class="sec reveal" id="galeri">
     <h2 class="h">Galeri</h2>${leaf}
     <div class="galeri" aria-hidden="true">${"<div></div>".repeat(6)}</div>
     <p class="note">Foto pasangan tampil di sini pada versi final.</p>
@@ -96,7 +98,7 @@
     : `<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>`}
   </section>
 
-  <section class="sec reveal penutup">
+  <section class="sec reveal penutup" id="penutup">
     ${leaf}
     <p>Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
     <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
@@ -104,6 +106,14 @@
     <h2 class="script">${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</h2>
     ${d.ortuPria || d.ortuWanita ? `<p class="note">beserta keluarga besar kedua mempelai</p>` : ""}
   </section>`;
+
+  if (tpl === "ulems") {
+    const nav = document.createElement("nav");
+    nav.className = "bottomnav"; nav.setAttribute("aria-label", "Navigasi undangan");
+    nav.innerHTML = [["#cover","Sampul"],["#mempelai","Mempelai"],["#acara","Acara"],["#galeri","Galeri"],["#penutup","Penutup"]]
+      .map(([h, t]) => `<a href="${h}">${t}</a>`).join("");
+    document.body.appendChild(nav);
+  }
 
   // Cover: kunci scroll sampai dibuka.
   document.getElementById("buka").addEventListener("click", () => {

@@ -99,3 +99,151 @@ blockquote{font-style:italic;margin:22px 4px}cite{display:block;margin-top:10px;
 .t-botanical .count div{background:#5c7350;border-radius:26px 6px 26px 6px}
 .t-botanical .galeri div{border-radius:26px 6px 26px 6px;background:linear-gradient(150deg,#dbe5c8,#a3b98f 60%,#e8dcc0)}
 .t-botanical .galeri div:nth-child(3n){background:linear-gradient(150deg,#e8dcc0,#c9d6b8 60%,#7d9b63)}
+
+/* ===== Template adaptasi open source MIT (atribusi: THIRD-PARTY.md) ===== */
+
+/* Ulems Klasik — adaptasi dewanakl/undangan (MIT): Sacramento + Josefin Sans, nav bawah */
+.t-ulems{font-family:"Josefin Sans",system-ui,sans-serif;color:#212529;font-size:18px}
+.t-ulems .backdrop{background:#e9ecef}
+.t-ulems .phone{background:#f8f9fa}
+.t-ulems .cover{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 45%,rgba(0,0,0,.55)),linear-gradient(150deg,#6b7f5e,#a8b89a 55%,#e8e3d3);color:#fff}
+.t-ulems .cover .names{font-family:"Sacramento",cursive;color:#fff;font-size:clamp(56px,16vw,76px)}
+.t-ulems .cover .amp{color:#ffd98a}
+.t-ulems .kicker{letter-spacing:.2em}
+.t-ulems .script{font-family:"Sacramento",cursive}
+.t-ulems .mempelai .script,.t-ulems .penutup .script{color:#212529;font-size:44px}
+.t-ulems .amp-big{font-family:"Sacramento",cursive;color:#6b7f5e}
+.t-ulems .orn{color:#6b7f5e}
+.t-ulems .btn{background:#212529}.t-ulems .btn.big{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.t-ulems .btn.ghost{background:transparent;color:#212529}
+.t-ulems .cover .btn{background:#fff;color:#212529}
+.t-ulems .card{background:#fff;border:0;box-shadow:0 8px 24px rgba(0,0,0,.08);border-radius:16px}
+.t-ulems .mono{background:#eef1ea;color:#4a5d3a;border-color:#a8b89a;font-family:"Sacramento",cursive}
+.t-ulems .count div{background:#212529;border-radius:12px}
+.t-ulems .galeri div{background:linear-gradient(150deg,#a8b89a,#e8e3d3)}
+.t-ulems .galeri div:nth-child(3n){background:linear-gradient(150deg,#e8e3d3,#6b7f5e)}
+.t-ulems .sec{padding-bottom:72px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9;display:flex;gap:4px;
+  background:rgba(33,37,41,.88);backdrop-filter:blur(8px);border-radius:999px;padding:6px;max-width:calc(100vw - 24px)}
+.bottomnav a{color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.bottomnav a:hover{background:rgba(255,255,255,.16)}
+body.locked .bottomnav{display:none}
+
+/* Mauve Romantis — adaptasi retros-id/simple-wedding-invitation (MIT): mauve #996e6d, Rouge Script + Raleway */
+.t-mauve{font-family:"Raleway",system-ui,sans-serif;color:#5b4040;font-size:18px}
+.t-mauve .backdrop{background:#edd2d1}
+.t-mauve .phone{background:#fffafa}
+.t-mauve .cover{background:radial-gradient(circle at 50% 32%,#f4e2e2 0 34%,transparent 35%),linear-gradient(170deg,#fffafa,#f7e8e8)}
+.t-mauve .cover .names{font-family:"Rouge Script",cursive;color:#996e6d;font-size:clamp(58px,16vw,78px)}
+.t-mauve .cover .amp{color:#bc8887}
+.t-mauve .kicker{color:#bc8887}
+.t-mauve .script{font-family:"Rouge Script",cursive}
+.t-mauve .mempelai .script,.t-mauve .penutup .script{color:#996e6d;font-size:46px}
+.t-mauve .amp-big{font-family:"Rouge Script",cursive;color:#bc8887}
+.t-mauve .orn{color:#bc8887}
+.t-mauve .btn{background:#996e6d}.t-mauve .btn.big{box-shadow:0 10px 24px rgba(153,110,109,.4)}
+.t-mauve .btn.ghost{background:transparent;color:#996e6d}
+.t-mauve .card{background:#fbf1f1;border-color:#edd2d1}
+.t-mauve .mono{background:#f4e2e2;color:#996e6d;border-color:#bc8887;font-family:"Rouge Script",cursive}
+.t-mauve .count div{background:#996e6d}
+.t-mauve .galeri div{background:linear-gradient(150deg,#f4e2e2,#bc8887)}
+.t-mauve .galeri div:nth-child(3n){background:linear-gradient(150deg,#edd2d1,#996e6d)}
+
+/* Album Musik — adaptasi xsrazy/Wedify (MIT): gelap #121212, hijau #1db954, Inter + Montserrat */
+.t-album{font-family:"Inter",system-ui,sans-serif;color:#fff;font-size:17px}
+.t-album .backdrop{background:#000}
+.t-album .phone{background:linear-gradient(180deg,#2a2a2a,#121212 320px)}
+.t-album .cover{align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:56px;
+  background:linear-gradient(180deg,transparent 40%,rgba(18,18,18,.92)),linear-gradient(150deg,#1db954,#0d5c2e 60%,#121212)}
+.t-album .album-art{width:min(300px,78vw);aspect-ratio:1;border-radius:8px;margin:0 auto 26px;align-self:center;
+  background:conic-gradient(from 210deg,#1db954,#0d5c2e,#f5c518,#1db954);box-shadow:0 24px 48px rgba(0,0,0,.6);
+  display:grid;place-items:center;font-family:"Montserrat",sans-serif;font-weight:900;font-size:64px;color:rgba(255,255,255,.92)}
+.t-album .cover .names{font-family:"Montserrat",sans-serif;font-weight:900;color:#fff;font-size:clamp(40px,11vw,54px);letter-spacing:-.02em}
+.t-album .cover .amp{color:#1db954}
+.t-album .kicker{color:#b3b3b3;letter-spacing:.18em}
+.t-album .sec{text-align:left}
+.t-album .h{font-family:"Montserrat",sans-serif;font-weight:800;font-size:28px}
+.t-album .orn{display:none}
+.t-album .script{font-family:"Montserrat",sans-serif;font-weight:800}
+.t-album .mempelai .script,.t-album .penutup .script{color:#fff;font-size:32px}
+.t-album .amp-big{font-family:"Montserrat",sans-serif;font-weight:900;color:#1db954}
+.t-album .btn{background:#1db954;color:#000}.t-album .btn.big{box-shadow:none}
+.t-album .btn.ghost{background:transparent;color:#fff;border-color:#727272}
+.t-album .card{background:#282828;border:0;border-radius:8px;text-align:left}
+.t-album .mono{background:#1db954;color:#000;border:0;border-radius:8px;font-family:"Montserrat",sans-serif;font-weight:900}
+.t-album .count div{background:#282828;border-radius:8px}.t-album .count b{color:#1db954}
+.t-album .galeri div{border-radius:8px;background:linear-gradient(150deg,#1db954,#0d5c2e)}
+.t-album .galeri div:nth-child(3n){background:linear-gradient(150deg,#535353,#282828)}
+.t-album .row{justify-content:flex-start}
+.t-album .note,.t-album .alamat{color:#b3b3b3;opacity:1}
+
+/* Korea Minimal — adaptasi juhonamnam/wedding-invitation (MIT): putih, pink muda, Allura + Noto Serif KR */
+.t-korea{font-family:"Noto Serif KR",Georgia,serif;color:#4a4a4a;font-size:17px;font-weight:300}
+.t-korea .backdrop{background:#f4f0f0}
+.t-korea .phone{background:#fff;box-shadow:0 0 40px rgba(194,128,128,.18)}
+.t-korea .cover{background:linear-gradient(180deg,#fff,#fff5f5)}
+.t-korea .cover .names{font-family:"Allura",cursive;color:#c28080;font-size:clamp(54px,15vw,70px)}
+.t-korea .cover .amp{color:#e8b4b4}
+.t-korea .kicker{color:#c28080;letter-spacing:.45em;font-size:12px}
+.t-korea .sec{padding:72px 34px}
+.t-korea .h{font-size:24px;font-weight:500;letter-spacing:.14em;color:#8a5a5a}
+.t-korea .orn{color:#e8b4b4;width:90px}
+.t-korea .script{font-family:"Allura",cursive}
+.t-korea .mempelai .script,.t-korea .penutup .script{color:#c28080;font-size:42px}
+.t-korea .amp-big{font-family:"Allura",cursive;color:#e8b4b4}
+.t-korea .btn{background:#c28080;font-weight:500}.t-korea .btn.big{box-shadow:0 10px 24px rgba(194,128,128,.35)}
+.t-korea .btn.ghost{background:transparent;color:#c28080}
+.t-korea .card{background:#fff8f8;border-color:#ffe7e7;border-radius:4px}
+.t-korea .mono{background:#fff5f5;color:#c28080;border:1px solid #ffe7e7;font-family:"Allura",cursive}
+.t-korea .count div{background:#fff5f5;color:#8a5a5a;border:1px solid #ffe7e7;border-radius:4px}
+.t-korea .galeri div{border-radius:4px;background:linear-gradient(150deg,#ffe7e7,#f4f0f0)}
+.t-korea .galeri div:nth-child(3n){background:linear-gradient(150deg,#f9f9f9,#e8d5d5)}
+
+/* Rustic Floral — adaptasi iamdayy/template_invitation_rustic_floral (MIT): terracotta, tan, sage, Playfair */
+.t-rustic{font-family:"Playfair Display",Georgia,serif;color:#4d3b2f}
+.t-rustic .backdrop{background:#ede5d5}
+.t-rustic .phone{background:#fdf9f2}
+.t-rustic .cover{background:
+  radial-gradient(circle 90px at 8% 6%,rgba(212,132,111,.5) 60%,transparent 61%),
+  radial-gradient(circle 70px at 94% 12%,rgba(122,158,126,.5) 60%,transparent 61%),
+  radial-gradient(circle 80px at 90% 94%,rgba(200,169,126,.55) 60%,transparent 61%),
+  radial-gradient(circle 60px at 6% 90%,rgba(196,97,74,.4) 60%,transparent 61%),#fdf9f2}
+.t-rustic .cover .names{font-family:"Playfair Display",serif;font-weight:700;color:#c4614a;font-size:clamp(44px,12vw,58px)}
+.t-rustic .cover .amp{color:#7a9e7e;font-style:italic}
+.t-rustic .kicker{color:#a07a4f}
+.t-rustic .h{color:#8a5a3b}
+.t-rustic .orn{color:#c8a97e}
+.t-rustic .script{font-family:"Playfair Display",serif;font-weight:700}
+.t-rustic .mempelai .script,.t-rustic .penutup .script{color:#c4614a;font-size:36px}
+.t-rustic .amp-big{font-family:"Playfair Display",serif;font-style:italic;color:#7a9e7e}
+.t-rustic .btn{background:#c4614a}.t-rustic .btn.big{box-shadow:0 10px 24px rgba(196,97,74,.35)}
+.t-rustic .btn.ghost{background:transparent;color:#c4614a}
+.t-rustic .card{background:#f7efe0;border:1.5px dashed #c8a97e;border-radius:14px}
+.t-rustic .mono{background:#f7efe0;color:#c4614a;border-color:#c8a97e;font-family:"Playfair Display",serif;font-weight:700}
+.t-rustic .count div{background:#7a9e7e;border-radius:14px}
+.t-rustic .galeri div{background:linear-gradient(150deg,#d4846f,#ede5d5)}
+.t-rustic .galeri div:nth-child(3n){background:linear-gradient(150deg,#7a9e7e,#c8a97e)}
+
+/* Sinema Malam — adaptasi karunkumarjha/wedding-card-template (MIT): hitam + emas #D4AF37, Cormorant Garamond */
+.t-sinema{font-family:"Cormorant Garamond",Georgia,serif;color:#f5ecd7;font-size:20px}
+.t-sinema .backdrop{background:#000}
+.t-sinema .phone{background:radial-gradient(ellipse at 50% 0%,#2b2110,#0a0a0a 55%)}
+.t-sinema .cover{background:linear-gradient(180deg,transparent,rgba(0,0,0,.85)),radial-gradient(circle at 50% 38%,rgba(212,175,55,.35),transparent 55%),#0a0a0a}
+.t-sinema .cover::before,.t-sinema .cover::after{content:"";position:absolute;left:0;right:0;height:44px;background:#000}
+.t-sinema .cover::before{top:0}.t-sinema .cover::after{bottom:0}
+.t-sinema .cover .names{font-family:"Great Vibes",cursive;color:#f0d060;font-size:clamp(56px,15vw,74px)}
+.t-sinema .cover .amp{color:#D4AF37}
+.t-sinema .kicker{color:#D4AF37;letter-spacing:.5em}
+.t-sinema .h{color:#f0d060;letter-spacing:.06em}
+.t-sinema .orn{color:#D4AF37}
+.t-sinema .script{font-family:"Great Vibes",cursive}
+.t-sinema .mempelai .script,.t-sinema .penutup .script{color:#f0d060;font-size:44px}
+.t-sinema .amp-big{font-family:"Great Vibes",cursive;color:#D4AF37}
+.t-sinema .btn{background:#D4AF37;color:#1a1405}.t-sinema .btn.big{box-shadow:0 10px 28px rgba(212,175,55,.35)}
+.t-sinema .btn.ghost{background:transparent;color:#f0d060;border-color:#D4AF37}
+.t-sinema .card{background:rgba(212,175,55,.07);border-color:rgba(212,175,55,.45);border-radius:6px}
+.t-sinema .mono{background:transparent;color:#f0d060;border-color:#D4AF37}
+.t-sinema .count div{background:transparent;border:1.5px solid #D4AF37;color:#f0d060;border-radius:6px}
+.t-sinema .galeri div{border-radius:6px;background:linear-gradient(150deg,#3a2c10,#0a0a0a)}
+.t-sinema .galeri div:nth-child(3n){background:linear-gradient(150deg,#D4AF37,#5c4712)}
+.t-sinema .note,.t-sinema .alamat{color:#cbbd93;opacity:1}

@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { createRequire } from "node:module";
-const { DEMO, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
+const { DEMO, TEMPLATES, TEMPLATE_IDS, encodeData, decodeData, esc, inviteUrl } = createRequire(import.meta.url)("./assets/data.js");
 
 // Encode-decode bolak-balik, termasuk karakter Indonesia & emoji.
 const data = { ...DEMO, pria: "Raka éè & Sinta 💍", kutipan: "kasih <sayang> \"selamanya\"" };
@@ -18,4 +18,15 @@ const url = inviteUrl("https://contoh.id/", DEMO, "Keluarga H. Ahmad & Istri");
 assert.ok(url.startsWith("https://contoh.id/undangan.html#d="));
 assert.ok(url.includes("&to=Keluarga%20H.%20Ahmad%20%26%20Istri"));
 
-console.log("OK: encode-decode, escape, link penerima");
+// Registry template: id unik, tiap id punya tema CSS + kartu landing + swatch builder.
+import { readFileSync } from "node:fs";
+assert.equal(new Set(TEMPLATE_IDS).size, TEMPLATE_IDS.length);
+const undanganCss = readFileSync("./assets/undangan.css", "utf8");
+const appCss = readFileSync("./assets/app.css", "utf8");
+for (const id of TEMPLATE_IDS) {
+  assert.ok(undanganCss.includes(`.t-${id} `) || undanganCss.includes(`.t-${id}{`), `tema undangan hilang: ${id}`);
+  assert.ok(appCss.includes(`.tpl-${id} `), `kartu landing hilang: ${id}`);
+  assert.ok(appCss.includes(`.sw-${id}`), `swatch builder hilang: ${id}`);
+  assert.ok(TEMPLATES.find((t) => t[0] === id)[1].length > 2, `nama template kosong: ${id}`);
+}
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template terdaftar`);

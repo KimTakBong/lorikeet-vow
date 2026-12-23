@@ -1,6 +1,21 @@
 // Data undangan di-encode di URL hash: tanpa backend, link langsung jalan.
 // shortcut: link panjang & RSVP tidak tersimpan; upgrade ke Cloudflare D1/Workers
 // saat jualan beneran butuh link pendek + RSVP/ucapan tersimpan.
+// Registry template: satu sumber buat landing, builder, dan validasi undangan.
+// Template adaptasi open source MIT: atribusi lengkap di THIRD-PARTY.md.
+const TEMPLATES = [
+  ["klasik", "Klasik Elegan", "Pink & gold, huruf script romantis, bingkai emas."],
+  ["modern", "Minimal Modern", "Hitam-putih, tipografi besar, tegas dan kekinian."],
+  ["botanical", "Botanical", "Sage & cream, ornamen daun, tenang dan alami."],
+  ["ulems", "Ulems Klasik", "Gaya undangan digital terpopuler Indonesia, navigasi bawah."],
+  ["mauve", "Mauve Romantis", "Mauve lembut dan script klasik, manis tanpa berlebihan."],
+  ["album", "Album Musik", "Undangan rasa album streaming: cover, play, daftar lagu acara."],
+  ["korea", "Korea Minimal", "Putih bersih, pink sangat muda, lega dan elegan ala Korea."],
+  ["rustic", "Rustic Floral", "Bunga liar dan nuansa kayu, hangat ala pesta kebun."],
+  ["sinema", "Sinema Malam", "Gelap sinematik, huruf besar dramatis bak poster film."],
+];
+const TEMPLATE_IDS = TEMPLATES.map((t) => t[0]);
+
 const DEMO = {
   template: "klasik",
   pria: "Raka Pradana", priaPanggilan: "Raka",
@@ -42,4 +57,4 @@ function inviteUrl(base, data, penerima) {
   return `${base}undangan.html#d=${encodeData(data)}&to=${encodeURIComponent(penerima || "")}`;
 }
 
-if (typeof module !== "undefined") module.exports = { DEMO, encodeData, decodeData, esc, inviteUrl };
+if (typeof module !== "undefined") module.exports = { DEMO, TEMPLATES, TEMPLATE_IDS, encodeData, decodeData, esc, inviteUrl };
