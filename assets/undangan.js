@@ -1,4 +1,6 @@
 function mulai(d, penerima) {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
   const tpl = TEMPLATE_IDS.includes(d.template) ? d.template : "klasik";
   document.body.className = "t-" + tpl + " locked";
   document.title = `Undangan ${d.priaPanggilan} & ${d.wanitaPanggilan}`;
@@ -13,7 +15,7 @@ function mulai(d, penerima) {
   // Editorial Premium (flagship, ditulis sendiri): foto Unsplash, pola sampul
   // majalah. Foto contoh — pasangan final mengganti dengan foto mereka.
   const ed = tpl === "editorial";
-  const premium = ["editorial", "blacktie", "deco", "ivory", "starlight", "garden", "velvet", "bali", "sakura", "med", "gazette"].includes(tpl);
+  const premium = ["editorial", "story", "split", "ticket", "chat", "film", "blacktie", "deco", "ivory", "starlight", "garden", "velvet", "bali", "sakura", "med", "gazette"].includes(tpl);
   // Foto upload pasangan: /foto/<slug>/<kunci> (short link) atau blob URL
   // pratinjau builder. Kosong -> foto contoh Unsplash.
   const fotoUp = (k) => d.fotoPreview?.[k] ||
@@ -24,7 +26,10 @@ function mulai(d, penerima) {
     starlight: "1511285560929-80b456fea0bc", garden: "1469371670807-013ccf25f16a",
     velvet: "1519225421980-715cb0215aed", bali: "1591604466107-ec97de577aff",
     sakura: "1520854221256-17451cc331bf", med: "1522673607200-164d1b6ce486",
-    gazette: "1587271407850-8d438ca9fdf2" };
+    gazette: "1587271407850-8d438ca9fdf2",
+    story: "1519741497674-611481863552", split: "1469371670807-013ccf25f16a",
+    ticket: "1511285560929-80b456fea0bc", chat: "1522673607200-164d1b6ce486",
+    film: "1478720568477-152d9b164e26" };
   const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
   const bersih = (s) => String(s || "").replace(/[^A-Za-z0-9]/g, "");
   const hashtag = "#" + bersih(d.priaPanggilan) + bersih(d.wanitaPanggilan) + "Sah";
@@ -44,7 +49,299 @@ function mulai(d, penerima) {
   const rsvpBtn = (label, teks) => waNum
     ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNum}?text=${encodeURIComponent(teks)}">${label}</a>` : "";
 
-  document.getElementById("app").innerHTML = `
+  // ===== 5 pola Premium beda STRUKTUR/INTERAKSI (bukan tema warna) =====
+  const UX = ["story", "split", "ticket", "chat", "film"];
+  const isUX = UX.includes(tpl);
+  const galeriUp = [0,1,2,3,4,5,6,7].map((i) => fotoUp("g" + i)).filter(Boolean);
+  const CONTOH_POOL = ["1583939003579-730e3918a45a","1465495976277-4387d4b0b4c6",
+    "1511285560929-80b456fea0bc","1529634806980-85c3dd6d34ac","1591604466107-ec97de577aff",
+    "1469371670807-013ccf25f16a","1519225421980-715cb0215aed","1606800052052-a08af7148866"];
+  const galeriList = galeriUp.length ? galeriUp : CONTOH_POOL.map((id) => foto(id, 700));
+  const heroFoto = fotoUp("utama") || foto(FOTO_CONTOH[tpl] || CONTOH_POOL[0], 1000);
+  const poolFoto = [heroFoto, galeriList[0], galeriList[1], galeriList[2], galeriList[3]];
+  const namaTamu = esc(penerima || "Tamu Undangan");
+  const countHTML = (cls = "") => `<div class="count ${cls}" role="timer" aria-label="Hitung mundur acara">
+    ${["Hari","Jam","Menit","Detik"].map((u) => `<div><b data-cd="${u}">0</b><span>${u}</span></div>`).join("")}</div>`;
+  const calHTML = (cls = "row") => `<div class="${cls}">
+    <button class="btn ghost" id="ics" type="button">Simpan ke Kalender</button>
+    <a class="btn ghost" id="gcal" target="_blank" rel="noopener" href="#">Google Calendar</a></div>`;
+  const evHTML = (judul, tgl, jam, selesai, tempat, alamat, maps, cls = "ux-ev") =>
+    (!tgl && !tempat) ? "" : `<article class="${cls}"><h3>${judul}</h3>
+      <p class="ux-ev-tgl">${esc(fmtTgl(tgl))}</p>
+      <p>${esc(fmtJam(jam))}${selesai ? " – " + esc(fmtJam(selesai)) : ""}</p>
+      <p class="tempat">${esc(tempat)}</p><p class="alamat">${esc(alamat)}</p>
+      ${alamat || maps ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(mapsUrl(maps, tempat + " " + alamat))}">Lihat Lokasi</a>` : ""}</article>`;
+  const keduaAcara = (cls) =>
+    evHTML("Akad Nikah", d.akadTanggal, d.akadJam, "", d.akadTempat, d.akadAlamat, d.akadMaps, cls) +
+    evHTML("Resepsi", d.resepsiTanggal, d.resepsiJam, d.resepsiSelesai, d.resepsiTempat, d.resepsiAlamat, d.resepsiMaps, cls);
+  const personHTML = (siapa, nama, panggilan, ortu, label, cls = "ux-person") => `<div class="${cls}">
+    ${fotoUp(siapa) ? `<img src="${esc(fotoUp(siapa))}" alt="Foto ${esc(nama)}" loading="lazy">`
+      : `<span class="ux-mono" aria-hidden="true">${esc((panggilan || "?")[0])}</span>`}
+    <h3>${esc(nama)}</h3>${ortu ? `<p>${label} dari<br>${esc(ortu)}</p>` : ""}</div>`;
+  const mempelaiHTML = (cls = "ux-couple") => `<div class="${cls}">
+    ${personHTML("pria", d.pria, d.priaPanggilan, d.ortuPria, "Putra")}
+    <span class="ux-amp" aria-hidden="true">&amp;</span>
+    ${personHTML("wanita", d.wanita, d.wanitaPanggilan, d.ortuWanita, "Putri")}</div>`;
+  const quoteHTML = d.kutipan ? `<blockquote class="ux-quote">“${esc(d.kutipan)}”${
+    d.sumberKutipan ? `<cite>— ${esc(d.sumberKutipan)}</cite>` : ""}</blockquote>` : "";
+  const envelopeHTML = (cls = "ux-envelope") => d.rekening ? `<div class="${cls}">
+    <h3>Amplop Digital</h3><p>Doa restu Anda adalah hadiah terindah. Bila berkenan memberi tanda kasih:</p>
+    <p class="tempat">${esc(d.bank)}</p><p class="rek" id="rek">${esc(d.rekening)}</p>
+    <p>a.n. ${esc(d.atasNama)}</p>
+    <button class="btn ghost" id="salin-rek" type="button">Salin Nomor</button></div>` : "";
+  const rsvpHTML = (hadir = "Hadir", absen = "Berhalangan", cls = "row") => waNum
+    ? `<div class="${cls}">${rsvpBtn(hadir, `Hadir, insya Allah. Saya ${penerima || ""} akan hadir di pernikahan ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}
+       ${rsvpBtn(absen, `Berhalangan hadir. Mohon maaf, saya ${penerima || ""} belum bisa hadir. Doa terbaik untuk ${d.priaPanggilan} & ${d.wanitaPanggilan}.`)}</div>`
+    : `<p>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>`;
+  const salamHTML = `<p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>`;
+  const penutupHTML = `<p>Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
+    <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p>Kami yang berbahagia,</p><h2 class="ux-names-sm">${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</h2>
+    ${d.ortuPria || d.ortuWanita ? `<p class="note">beserta keluarga besar kedua mempelai</p>` : ""}`;
+  const bukaBtn = (label) => `<button class="btn big" id="buka" type="button">${label}</button>
+    <p class="maaf">*Mohon maaf apabila ada kesalahan penulisan nama dan gelar</p>`;
+
+  function uxHTML() {
+    if (tpl === "story") {
+      const babak = ["Sampul", "Mempelai", "Acara", "Galeri", "RSVP"];
+      return `<div class="ux-story">
+        <div class="story-progress" role="tablist" aria-label="Babak undangan">
+          ${babak.map((b, i) => `<button type="button" class="story-seg${i === 0 ? " on" : ""}"
+            data-ke="${i}" aria-label="Ke babak ${b}"><span></span></button>`).join("")}
+        </div>
+        <div class="story-track" id="story-track" tabindex="0" aria-label="Undangan per babak, geser atau pakai tombol panah">
+          <section class="story-panel story-cover" id="cover">
+            <img class="ux-bg" src="${esc(heroFoto)}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">
+            <p class="kicker">The Wedding of</p>
+            <h1 class="ux-names">${esc(d.priaPanggilan)} <span>&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
+            <p class="cover-tgl">${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</p>
+            <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</p><p class="penerima">${namaTamu}</p>
+            ${bukaBtn("Buka Undangan")}
+            <p class="story-hint" aria-hidden="true">Tap kanan / geser untuk lanjut →</p>
+          </section>
+          <section class="story-panel story-isi">
+            ${salamHTML}${quoteHTML}${mempelaiHTML()}
+          </section>
+          <section class="story-panel story-isi">
+            <h2 class="h">Menghitung Hari</h2>${countHTML()}${calHTML()}
+            <h2 class="h">Waktu &amp; Tempat</h2>${keduaAcara()}
+          </section>
+          <section class="story-panel story-isi">
+            <h2 class="h">Galeri</h2>
+            <div class="story-galeri">${galeriList.map((u) =>
+              `<figure><img src="${esc(u)}" alt="Foto galeri pasangan" loading="lazy"></figure>`).join("")}</div>
+            ${galeriUp.length ? "" : `<p class="note">Foto contoh — diganti foto kalian.</p>`}
+          </section>
+          <section class="story-panel story-isi">
+            ${envelopeHTML()}
+            <h2 class="h">Konfirmasi Kehadiran</h2>${rsvpHTML()}
+            <div class="story-penutup">${penutupHTML}</div>
+          </section>
+        </div>
+        <button type="button" class="story-nav prev" id="story-prev" aria-label="Babak sebelumnya">‹</button>
+        <button type="button" class="story-nav next" id="story-next" aria-label="Babak berikutnya">›</button>
+      </div>`;
+    }
+    if (tpl === "split") {
+      const bab = ["Sampul", "Mempelai", "Acara", "Galeri", "Penutup"];
+      return `<div class="ux-split">
+        <aside class="split-media" aria-hidden="true">
+          ${poolFoto.map((u, i) => `<img class="split-img${i === 0 ? " on" : ""}" data-split-img="${i}"
+            src="${esc(u)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join("")}
+          <p class="split-caption">${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)} · ${esc(tglBesar)}</p>
+        </aside>
+        <div class="split-main">
+          <nav class="split-nav" aria-label="Bab undangan">
+            ${bab.map((b, i) => `<a href="#split-${i}" data-split-nav="${i}"${i === 0 ? ' class="on"' : ""}>${b}</a>`).join("")}
+          </nav>
+          <section class="split-sec split-cover" id="cover" data-split="0">
+            <p class="kicker">The Wedding of</p>
+            <h1 class="ux-names">${esc(d.priaPanggilan)} <span>&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
+            <p class="cover-tgl">${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</p>
+            <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</p><p class="penerima">${namaTamu}</p>
+            ${bukaBtn("Buka Undangan")}
+          </section>
+          <section class="split-sec" id="split-1" data-split="1">
+            ${salamHTML}${quoteHTML}${mempelaiHTML()}
+          </section>
+          <section class="split-sec" id="split-2" data-split="2">
+            <h2 class="h">Menghitung Hari</h2>${countHTML()}${calHTML("row split-row")}
+            <h2 class="h">Waktu &amp; Tempat</h2>${keduaAcara()}
+          </section>
+          <section class="split-sec" id="split-3" data-split="3">
+            <h2 class="h">Galeri</h2>
+            <div class="split-galeri">${galeriList.map((u) =>
+              `<figure><img src="${esc(u)}" alt="Foto galeri pasangan" loading="lazy"></figure>`).join("")}</div>
+            ${galeriUp.length ? "" : `<p class="note">Foto contoh — diganti foto kalian.</p>`}
+          </section>
+          <section class="split-sec" id="split-4" data-split="4">
+            ${envelopeHTML()}
+            <h2 class="h">Konfirmasi Kehadiran</h2>${rsvpHTML("Hadir", "Berhalangan", "row split-row")}
+            <div class="split-penutup">${penutupHTML}</div>
+          </section>
+        </div>
+      </div>`;
+    }
+    if (tpl === "ticket") {
+      const kode = (bersih(d.priaPanggilan).slice(0, 3) + bersih(d.wanitaPanggilan).slice(0, 3)).toUpperCase() || "VOW";
+      const tiketAcara = (judul, tgl, jam, selesai, tempat, alamat, maps) =>
+        (!tgl && !tempat) ? "" : `<article class="ticket-card">
+          <div class="ticket-main"><p class="ticket-kicker">${judul}</p>
+            <h3>${esc(tempat)}</h3><p class="alamat">${esc(alamat)}</p>
+            ${alamat || maps ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(mapsUrl(maps, tempat + " " + alamat))}">Lihat Lokasi</a>` : ""}
+          </div>
+          <div class="ticket-stub"><span>Tanggal</span><b>${esc(fmtTgl(tgl))}</b>
+            <span>Jam</span><b>${esc(fmtJam(jam))}${selesai ? " – " + esc(fmtJam(selesai)) : ""}</b>
+            <span class="ticket-barcode" aria-hidden="true"></span></div>
+        </article>`;
+      return `<div class="ux-ticket">
+        <section class="ticket-cover" id="cover">
+          <article class="ticket-card ticket-hero">
+            <div class="ticket-main">
+              <img class="ticket-foto" src="${esc(heroFoto)}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">
+              <p class="ticket-kicker">Boarding Pass · The Wedding of</p>
+              <h1 class="ux-names">${esc(d.priaPanggilan)} <span>&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
+              <div class="ticket-grid">
+                <div><span>Penumpang</span><b>${namaTamu}</b></div>
+                <div><span>Tanggal</span><b>${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</b></div>
+                <div><span>Gate</span><b>${esc(d.resepsiTempat || d.akadTempat)}</b></div>
+                <div><span>Kursi</span><b>VIP · ${esc(hashtag)}</b></div>
+              </div>
+              ${bukaBtn("Ambil Boarding Pass")}
+            </div>
+            <div class="ticket-stub">
+              <span>Flight</span><b>${esc(kode)}-2027</b>
+              <span>Boarding</span><b>${esc(fmtJam(d.akadJam))}</b>
+              <span>Seat</span><b>1A · 1B</b>
+              <span class="ticket-barcode" aria-hidden="true"></span>
+              <small>Sobek di sini ✂</small>
+            </div>
+          </article>
+        </section>
+        <section class="ticket-sec reveal">${salamHTML}${quoteHTML}
+          <p class="ticket-kicker">Penumpang Kehormatan</p>${mempelaiHTML()}
+        </section>
+        <section class="ticket-sec reveal">
+          <p class="ticket-kicker">Departure Board</p>
+          <h2 class="h">Keberangkatan Dalam</h2>
+          ${countHTML("ticket-count")}${calHTML()}
+        </section>
+        <section class="ticket-sec reveal">
+          <p class="ticket-kicker">Jadwal Penerbangan</p><h2 class="h">Waktu &amp; Tempat</h2>
+          ${tiketAcara("Akad Nikah", d.akadTanggal, d.akadJam, "", d.akadTempat, d.akadAlamat, d.akadMaps)}
+          ${tiketAcara("Resepsi", d.resepsiTanggal, d.resepsiJam, d.resepsiSelesai, d.resepsiTempat, d.resepsiAlamat, d.resepsiMaps)}
+        </section>
+        <section class="ticket-sec reveal">
+          <p class="ticket-kicker">Galeri Perjalanan</p><h2 class="h">Geser Strip Foto</h2>
+          <div class="ticket-strip" tabindex="0" aria-label="Strip galeri, geser menyamping">
+            ${galeriList.map((u) => `<figure><img src="${esc(u)}" alt="Foto galeri pasangan" loading="lazy"></figure>`).join("")}
+          </div>
+          ${galeriUp.length ? "" : `<p class="note">Foto contoh — diganti foto kalian.</p>`}
+        </section>
+        <section class="ticket-sec reveal">
+          ${envelopeHTML("ux-envelope ticket-tag")}
+          <p class="ticket-kicker">Check-in</p><h2 class="h">Konfirmasi Kehadiran</h2>
+          ${rsvpHTML("Check-in · Hadir", "Batal Terbang · Berhalangan")}
+          <div class="ticket-penutup">${penutupHTML}</div>
+        </section>
+      </div>`;
+    }
+    if (tpl === "chat") {
+      const bubble = (sisi, isi, cls = "") =>
+        `<div class="chat-row ${sisi} reveal"><div class="chat-bubble ${cls}">${isi}</div></div>`;
+      const fotoBubble = (u, cap) => bubble("kiri",
+        `<img class="chat-foto" src="${esc(u)}" alt="Foto ${esc(cap)}" loading="lazy"><p>${esc(cap)}</p>`, "chat-foto-bubble");
+      const lokasiBubble = (judul, tgl, jam, selesai, tempat, alamat, maps) =>
+        (!tgl && !tempat) ? "" : bubble("kiri", `<p class="chat-loc-kicker">📍 ${judul}</p>
+          <h3>${esc(tempat)}</h3><p>${esc(fmtTgl(tgl))}<br>${esc(fmtJam(jam))}${selesai ? " – " + esc(fmtJam(selesai)) : ""}</p>
+          <p class="alamat">${esc(alamat)}</p>
+          ${alamat || maps ? `<a class="btn ghost" target="_blank" rel="noopener" href="${esc(mapsUrl(maps, tempat + " " + alamat))}">Buka Maps</a>` : ""}`,
+          "chat-loc");
+      return `<div class="ux-chat">
+        <header class="chat-head">
+          <span class="chat-avatar" aria-hidden="true">${esc((d.priaPanggilan || "?")[0])}${esc((d.wanitaPanggilan || "?")[0])}</span>
+          <div><b>${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</b>
+          <small><span class="chat-dot" aria-hidden="true"></span> online · ${esc(hashtag)}</small></div>
+        </header>
+        <main class="chat-area" id="cover">
+          <p class="chat-date"><span>${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</span></p>
+          ${bubble("kiri", `<p class="chat-sys">Undangan pernikahan untuk</p>
+            <h1 class="chat-names">${esc(d.priaPanggilan)} &amp; ${esc(d.wanitaPanggilan)}</h1>
+            <p>Kepada Yth. Bapak/Ibu/Saudara/i<br><b>${namaTamu}</b></p>
+            ${bukaBtn("Mulai Chat")}`, "chat-undangan")}
+          ${bubble("kanan", `<p>Hai! Akhirnya hari yang kami tunggu datang juga 🥹</p>`)}
+          ${fotoBubble(heroFoto, `${d.priaPanggilan} & ${d.wanitaPanggilan}`)}
+          ${bubble("kiri", salamHTML)}
+          ${d.kutipan ? bubble("kiri", quoteHTML) : ""}
+          ${bubble("kanan", `<p>Kenalin dulu ya, ini kami:</p>`)}
+          ${bubble("kiri", mempelaiHTML("ux-couple chat-couple"))}
+          ${bubble("kanan", `<p>Hitung mundur menuju hari-H:</p>${countHTML("chat-count")}${calHTML("row chat-row-btn")}`)}
+          ${lokasiBubble("Akad Nikah", d.akadTanggal, d.akadJam, "", d.akadTempat, d.akadAlamat, d.akadMaps)}
+          ${lokasiBubble("Resepsi", d.resepsiTanggal, d.resepsiJam, d.resepsiSelesai, d.resepsiTempat, d.resepsiAlamat, d.resepsiMaps)}
+          ${bubble("kanan", `<p>Beberapa foto kami:</p>`)}
+          <div class="chat-galeri reveal">${galeriList.slice(0, 6).map((u) =>
+            `<figure><img src="${esc(u)}" alt="Foto galeri pasangan" loading="lazy"></figure>`).join("")}</div>
+          ${galeriUp.length ? "" : `<p class="note chat-note">Foto contoh — diganti foto kalian.</p>`}
+          ${d.rekening ? bubble("kiri", envelopeHTML("ux-envelope chat-envelope")) : ""}
+          <div class="chat-row kiri chat-typing-row" aria-hidden="true">
+            <div class="chat-bubble chat-typing"><span></span><span></span><span></span></div>
+          </div>
+          ${bubble("kiri", `<p>Kamu bisa hadir nggak? Balas di bawah ya 👇</p>`)}
+          <div class="chat-quick reveal">${rsvpHTML("✓ Hadir", "✕ Berhalangan", "row chat-quick-row")}</div>
+          ${bubble("kiri", penutupHTML)}
+        </main>
+        <footer class="chat-input" aria-hidden="true">
+          <span class="chat-input-box">Ketik pesan…</span><span class="chat-send">➤</span>
+        </footer>
+      </div>`;
+    }
+    // film
+    const frame = (isi, cls = "") => `<section class="film-frame ${cls}">${isi}</section>`;
+    return `<div class="ux-film">
+      <div class="film-strip" id="film-strip" tabindex="0" aria-label="Strip film undangan, geser menyamping">
+        ${frame(`<div class="film-poster" id="cover">
+            <img class="ux-bg" src="${esc(heroFoto)}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">
+            <p class="kicker">Sebuah Film Tentang</p>
+            <h1 class="ux-names">${esc(d.priaPanggilan)} <span>&amp;</span> ${esc(d.wanitaPanggilan)}</h1>
+            <p class="cover-tgl">${esc(fmtTgl(d.resepsiTanggal || d.akadTanggal))}</p>
+            <p class="kepada">Undangan untuk</p><p class="penerima">${namaTamu}</p>
+            ${bukaBtn("▶ Putar Film")}
+            <p class="film-hint" aria-hidden="true">Geser strip untuk babak berikutnya →</p>
+          </div>`, "film-frame-cover")}
+        ${frame(`<div class="film-isi">${salamHTML}${quoteHTML}
+            <p class="film-kicker">Dibintangi</p>${mempelaiHTML()}</div>`)}
+        ${frame(`<div class="film-isi film-leader">
+            <p class="film-kicker">Hitung Mundur</p>
+            <div class="film-circles" aria-hidden="true"><span>3</span><span>2</span><span>1</span></div>
+            ${countHTML("film-count")}${calHTML()}
+            <h2 class="h">Waktu &amp; Tempat</h2>${keduaAcara()}
+          </div>`)}
+        ${galeriList.map((u, i) => frame(
+          `<figure class="film-foto"><img src="${esc(u)}" alt="Foto galeri pasangan" loading="lazy">
+           <figcaption>Scene ${String(i + 1).padStart(2, "0")}${galeriUp.length ? "" : " · foto contoh"}</figcaption></figure>`,
+          "film-frame-foto")).join("")}
+        ${frame(`<div class="film-isi">
+            ${envelopeHTML()}
+            <p class="film-kicker">Konfirmasi Kehadiran</p>
+            <h2 class="h">Kamu Nonton Langsung?</h2>${rsvpHTML()}
+          </div>`)}
+        ${frame(`<div class="film-isi film-credits">
+            <div class="film-roll">${penutupHTML}
+              <p class="film-credit-line">Disutradarai oleh takdir<br>
+              Diproduksi oleh keluarga besar kedua mempelai<br>${esc(hashtag)}</p>
+            </div>
+          </div>`, "film-frame-credits")}
+      </div>
+      <div class="film-controls">
+        <button type="button" class="film-nav" id="film-prev" aria-label="Frame sebelumnya">‹</button>
+        <span class="film-pos" id="film-pos" aria-live="polite"></span>
+        <button type="button" class="film-nav" id="film-next" aria-label="Frame berikutnya">›</button>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById("app").innerHTML = isUX ? uxHTML() : `
   <section class="cover" id="cover">
     ${premium ? `<img class="ed-hero" src="${esc(fotoUp("utama") || foto(FOTO_CONTOH[tpl], 1000))}" alt="Foto ${esc(d.priaPanggilan)} dan ${esc(d.wanitaPanggilan)}" fetchpriority="high">` : ""}
     ${ed ? `<p class="ed-topbar"><span>The Wedding Issue</span><span>${esc(tglBesar)}</span></p>` : ""}
@@ -228,7 +525,12 @@ function mulai(d, penerima) {
     }
     document.body.classList.remove("locked");
     document.getElementById("cover").classList.add("opened");
-    window.scrollTo({ top: innerHeight * 0.92, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const halus = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (tpl === "story") keBabak(1);
+    else if (tpl === "film") keFrame(1);
+    else if (tpl === "split") document.getElementById("split-1")?.scrollIntoView({ behavior: halus });
+    else if (tpl === "chat") document.querySelector(".chat-area")?.scrollBy({ top: innerHeight * 0.7, behavior: halus });
+    else window.scrollTo({ top: innerHeight * 0.92, behavior: halus });
   });
 
   // Countdown ke resepsi (fallback akad).
@@ -276,6 +578,84 @@ function mulai(d, penerima) {
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(geser); } }, { passive: true });
     geser();
+  }
+
+
+  // Interaksi pola UX beda struktur.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function snapNav(track, itemSel, onPos) {
+    if (!track) return () => {};
+    const items = [...track.querySelectorAll(itemSel)];
+    const ke = (i) => {
+      const t = items[Math.max(0, Math.min(items.length - 1, i))];
+      if (t) track.scrollTo({ left: t.offsetLeft - track.offsetLeft,
+        behavior: reducedMotion ? "auto" : "smooth" });
+    };
+    let raf = false;
+    track.addEventListener("scroll", () => {
+      if (raf) return; raf = true;
+      requestAnimationFrame(() => {
+        raf = false;
+        const tengah = track.scrollLeft + track.clientWidth / 2;
+        let dekat = 0, jarak = Infinity;
+        items.forEach((el, i) => {
+          const d = Math.abs(el.offsetLeft - track.offsetLeft + el.clientWidth / 2 - tengah);
+          if (d < jarak) { jarak = d; dekat = i; }
+        });
+        onPos(dekat, items.length);
+      });
+    }, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const kini = items.findIndex((el) => el.classList.contains("aktif"));
+      ke((kini < 0 ? 0 : kini) + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    onPos(0, items.length);
+    return ke;
+  }
+  let keBabak = () => {}, keFrame = () => {};
+  if (tpl === "story") {
+    const segs = [...document.querySelectorAll(".story-seg")];
+    let pos = 0;
+    keBabak = snapNav(document.getElementById("story-track"), ".story-panel", (i) => {
+      pos = i;
+      document.querySelectorAll(".story-panel").forEach((el, j) =>
+        el.classList.toggle("aktif", i === j));
+      segs.forEach((el, j) => el.classList.toggle("on", j <= i));
+    });
+    segs.forEach((el) => el.addEventListener("click", () => {
+      if (!document.body.classList.contains("locked")) keBabak(+el.dataset.ke);
+    }));
+    document.getElementById("story-next").addEventListener("click", () => {
+      if (!document.body.classList.contains("locked")) keBabak(pos + 1);
+    });
+    document.getElementById("story-prev").addEventListener("click", () => keBabak(pos - 1));
+  }
+  if (tpl === "film") {
+    const posEl = document.getElementById("film-pos");
+    let pos = 0;
+    keFrame = snapNav(document.getElementById("film-strip"), ".film-frame", (i, n) => {
+      pos = i;
+      document.querySelectorAll(".film-frame").forEach((el, j) =>
+        el.classList.toggle("aktif", i === j));
+      if (posEl) posEl.textContent = `Frame ${i + 1} / ${n}`;
+    });
+    document.getElementById("film-next").addEventListener("click", () => {
+      if (!document.body.classList.contains("locked")) keFrame(pos + 1);
+    });
+    document.getElementById("film-prev").addEventListener("click", () => keFrame(pos - 1));
+  }
+  if (tpl === "split") {
+    const ioSplit = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const i = e.target.dataset.split;
+      document.querySelectorAll("[data-split-img]").forEach((img) =>
+        img.classList.toggle("on", img.dataset.splitImg === i));
+      document.querySelectorAll("[data-split-nav]").forEach((a) =>
+        a.classList.toggle("on", a.dataset.splitNav === i));
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    document.querySelectorAll("[data-split]").forEach((el) => ioSplit.observe(el));
   }
 
   // Scroll reveal.

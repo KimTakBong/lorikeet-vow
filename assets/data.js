@@ -6,6 +6,11 @@
 // Elemen ke-4 "premium" = kelompok Flagship di katalog landing/builder.
 const TEMPLATES = [
   ["editorial", "Editorial Premium", "Sampul majalah: foto full-bleed, tipografi raksasa, marquee hashtag, galeri foto asli.", "premium"],
+  ["story", "Story Slides", "UX beda: babak full-screen ala IG Story, tap/swipe, progress segmen di atas.", "premium"],
+  ["split", "Split Sticky", "UX beda: foto sticky separuh layar berganti mengikuti bab yang dibaca.", "premium"],
+  ["ticket", "Ticket Pass", "UX beda: boarding pass konser, stub sobek, countdown departure board, RSVP check-in.", "premium"],
+  ["chat", "Chat Story", "UX beda: undangan sebagai percakapan chat, RSVP balas pesan.", "premium"],
+  ["film", "Film Strip", "UX beda: strip film horizontal bersprocket, poster + credit roll penutup.", "premium"],
   ["blacktie", "Black Tie Monochrome", "Hitam-putih formal black-tie: monogram inisial, serif tenang, foto full-bleed.", "premium"],
   ["deco", "Art Deco Gala", "Gala malam 1926: hitam-emas, ornamen deco, huruf Limelight, foto full-bleed.", "premium"],
   ["ivory", "Ivory Arch", "Ivory & rose gold, bingkai arch, serif anggun, foto full-bleed.", "premium"],

@@ -88,13 +88,20 @@ assert.equal(validateFotos([{ key: "jahat", data: "/9j/AAAA" }]), null);
 assert.equal(validateFotos([{ key: "utama", data: "iVBORw0KGgo=" }]), null);
 assert.equal(validateFotos([{ key: "utama", data: "/9j/" + "A".repeat(600000) }]), null);
 assert.equal(validateFotos(Array.from({ length: 12 }, (_, i) => ({ key: "g" + (i % 8), data: "/9j/AAAA" }))), null);
-// Premium: 11 template kelompok premium, total katalog 20.
-assert.equal(TEMPLATES.filter((t) => t[3] === "premium").length, 11);
-assert.equal(TEMPLATES.length, 20);
+// Premium: 16 template kelompok premium, total katalog 25.
+assert.equal(TEMPLATES.filter((t) => t[3] === "premium").length, 16);
+assert.equal(TEMPLATES.length, 25);
+// 5 pola UX beda struktur terdaftar + renderer-nya ada (bukan tema warna).
+const undanganJs = readFileSync("./assets/undangan.js", "utf8");
+for (const [id, marker] of [["story", "story-track"], ["split", "split-media"],
+  ["ticket", "ticket-stub"], ["chat", "chat-bubble"], ["film", "film-strip"]]) {
+  assert.ok(TEMPLATE_IDS.includes(id), `pola UX hilang: ${id}`);
+  assert.ok(undanganJs.includes(marker), `renderer pola UX hilang: ${id}`);
+}
 // Landing tanpa foto orang + smooth: nol unsplash, radius besar.
 const indexHtml = readFileSync("./index.html", "utf8");
 assert.ok(!indexHtml.includes("unsplash"), "landing tidak boleh foto orang");
 assert.ok(!appCss.includes("unsplash"), "kartu katalog tidak boleh foto orang");
 assert.ok(appCss.includes("border-radius:32px") && appCss.includes("border-radius:999px"));
 
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi, foto upload, section lagu, 11 premium/20 template, landing clean smooth`);
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi, foto upload, section lagu, 16 premium/25 template, 5 pola UX beda struktur, landing clean smooth`);

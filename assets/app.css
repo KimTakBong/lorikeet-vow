@@ -333,3 +333,30 @@ input,textarea{border-radius:16px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Kartu katalog + swatch 5 pola UX beda struktur (motif pola, tanpa foto orang) */
+.tpl-story .tpl-names,.tpl-split .tpl-names,.tpl-ticket .tpl-names,
+.tpl-chat .tpl-names,.tpl-film .tpl-names{height:260px;padding:22px;align-items:end;justify-items:start;
+  color:#fff;font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:40px;line-height:1.05}
+.tpl-story .tpl-names{background:
+  linear-gradient(90deg,#fff 0 18%,transparent 18% 21%,#fff 21% 39%,transparent 39% 42%,rgba(255,255,255,.45) 42% 60%,transparent 60% 63%,rgba(255,255,255,.45) 63% 81%,transparent 81%) top 18px left 22px/calc(100% - 44px) 5px no-repeat,
+  linear-gradient(160deg,#7a5a44,#241d1a 80%)}
+.tpl-split .tpl-names{background:linear-gradient(90deg,#7d9b63 0 50%,#fbf7ee 50%);color:#26221d}
+.tpl-ticket .tpl-names{background:
+  radial-gradient(circle 17px at calc(100% - 92px) 0,#fff 16px,transparent 17px),
+  radial-gradient(circle 17px at calc(100% - 92px) 100%,#fff 16px,transparent 17px),
+  linear-gradient(90deg,transparent calc(100% - 94px),rgba(185,201,214,.9) calc(100% - 94px) calc(100% - 91px),#f4f9fc calc(100% - 91px)),
+  linear-gradient(160deg,#7fb2c9,#1f5f7a 80%)}
+.tpl-chat .tpl-names{background:
+  radial-gradient(ellipse 92px 44px at 24% 26%,#fff 60%,transparent 61%),
+  radial-gradient(ellipse 92px 44px at 76% 52%,#d9fdd3 60%,transparent 61%),
+  linear-gradient(160deg,#128c7e,#075e54 80%)}
+.tpl-film .tpl-names{background:
+  repeating-linear-gradient(90deg,transparent 0 18px,rgba(245,236,215,.95) 18px 34px,transparent 34px 52px) top 14px left 0/100% 20px no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 18px,rgba(245,236,215,.95) 18px 34px,transparent 34px 52px) bottom 14px left 0/100% 20px no-repeat,
+  linear-gradient(160deg,#5c4712,#0a0a0a 80%);color:#f0d060}
+.sw-story{background:linear-gradient(180deg,#fff 0 18%,#241d1a 18%)}
+.sw-split{background:linear-gradient(90deg,#7d9b63 50%,#fbf7ee 50%);border:1px solid #ddd0b8}
+.sw-ticket{background:linear-gradient(90deg,#1f5f7a 68%,#f4f9fc 68%);border:1px solid #b9c9d6}
+.sw-chat{background:linear-gradient(140deg,#d9fdd3 45%,#075e54 45%)}
+.sw-film{background:repeating-linear-gradient(0deg,#f5ecd7 0 5px,#0a0a0a 5px 12px)}

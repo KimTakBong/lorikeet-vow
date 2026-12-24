@@ -2,7 +2,7 @@
 
 Bagian dari suite **Lorikeet** (Flow · Sell · Publish · Engage · **Vow**).
 
-MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (11 template Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
+MVP website jualan undangan pernikahan online. Price list: **Template Rp100.000/pasangan**, **Flagship Rp199.000/pasangan** (16 template Premium), **Custom Rp399.000–499.000** (penawaran via chat admin). Sekali bayar, link aktif selamanya.
 Static HTML/CSS/JS vanilla tanpa build step/dependency + Cloudflare Worker
 tipis (`src/worker.js`) buat short link undangan di D1.
 
@@ -27,8 +27,8 @@ ber-`.html` di-redirect 301 Worker ke versi bersihnya.
 ## Cara kerja
 
 - `index.html` — landing clean smooth tanpa foto orang (blob gradien, mockup
-  undangan CSS, radius besar, animasi reveal/marquee) + katalog 20 template
-  (11 Premium + 9 Template), price list 3 tier.
+  undangan CSS, radius besar, animasi reveal/marquee) + katalog 25 template
+  (16 Premium + 9 Template), price list 3 tier.
 - `/builder` — form data pasangan + daftar tamu, live preview, hasil link
   PENDEK per tamu (`/i/raka-sinta-x7k2?to=Nama+Tamu`, salin / share WhatsApp).
   Musik latar: tanpa musik / 6 preset / link YouTube sendiri
@@ -44,7 +44,12 @@ ber-`.html` di-redirect 301 Worker ke versi bersihnya.
   enable R2 via dashboard untuk pindah), `GET /api/undangan/<slug>`,
   `GET /foto/<slug>/<kunci>` (cache immutable 1 tahun). Link lama format hash `/undangan#d=...&to=Nama`
   tetap jalan dan jadi fallback kalau API gagal.
-- 20 template: 11 Premium (Editorial Premium, Garden Party, Royal Velvet,
+- 25 template: 16 Premium — 5 pola beda STRUKTUR/INTERAKSI (Story Slides
+  tap/swipe babak full-screen + progress segmen, Split Sticky foto sticky
+  berganti per bab, Ticket Pass boarding pass + departure board + RSVP
+  check-in, Chat Story percakapan chat + RSVP balas pesan, Film Strip
+  horizontal bersprocket + credit roll; semua original, pola UX umum) +
+  Editorial Premium, Garden Party, Royal Velvet,
   Tropical Bali original + Black Tie Monochrome, Art Deco Gala, Ivory Arch,
   Starlight Night, Sakura Kyoto, Mediterranean Coast, Vintage Gazette
   adaptasi bahasa desain MIT; foto full-bleed + galeri masonry/arch sesuai

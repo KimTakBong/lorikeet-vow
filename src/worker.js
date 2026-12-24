@@ -3,7 +3,8 @@
 // /i/*, dan path .html lama (run_worker_first di wrangler.toml).
 // Tidak ada write per pageview: D1 ditulis sekali saat undangan dibuat.
 
-const TEMPLATES = ["editorial", "blacktie", "deco", "ivory", "starlight",
+const TEMPLATES = ["editorial", "story", "split", "ticket", "chat", "film",
+  "blacktie", "deco", "ivory", "starlight",
   "garden", "velvet", "bali", "sakura", "med", "gazette",
   "klasik", "modern", "botanical", "ulems", "mauve", "album", "korea",
   "rustic", "sinema"];
