@@ -13,7 +13,7 @@ function mulai(d, penerima) {
   // Editorial Premium (flagship, ditulis sendiri): foto Unsplash, pola sampul
   // majalah. Foto contoh — pasangan final mengganti dengan foto mereka.
   const ed = tpl === "editorial";
-  const premium = ["editorial", "blacktie", "deco", "ivory", "starlight"].includes(tpl);
+  const premium = ["editorial", "blacktie", "deco", "ivory", "starlight", "garden", "velvet", "bali", "sakura", "med", "gazette"].includes(tpl);
   // Foto upload pasangan: /foto/<slug>/<kunci> (short link) atau blob URL
   // pratinjau builder. Kosong -> foto contoh Unsplash.
   const fotoUp = (k) => d.fotoPreview?.[k] ||
@@ -21,7 +21,10 @@ function mulai(d, penerima) {
   const FOTO_CONTOH = {
     editorial: "1537633552985-df8429e8048b", blacktie: "1519741497674-611481863552",
     deco: "1519225421980-715cb0215aed", ivory: "1583939003579-730e3918a45a",
-    starlight: "1511285560929-80b456fea0bc" };
+    starlight: "1511285560929-80b456fea0bc", garden: "1469371670807-013ccf25f16a",
+    velvet: "1519225421980-715cb0215aed", bali: "1591604466107-ec97de577aff",
+    sakura: "1520854221256-17451cc331bf", med: "1522673607200-164d1b6ce486",
+    gazette: "1587271407850-8d438ca9fdf2" };
   const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
   const bersih = (s) => String(s || "").replace(/[^A-Za-z0-9]/g, "");
   const hashtag = "#" + bersih(d.priaPanggilan) + bersih(d.wanitaPanggilan) + "Sah";

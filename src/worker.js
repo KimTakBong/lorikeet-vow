@@ -4,6 +4,7 @@
 // Tidak ada write per pageview: D1 ditulis sekali saat undangan dibuat.
 
 const TEMPLATES = ["editorial", "blacktie", "deco", "ivory", "starlight",
+  "garden", "velvet", "bali", "sakura", "med", "gazette",
   "klasik", "modern", "botanical", "ulems", "mauve", "album", "korea",
   "rustic", "sinema"];
 const FIELDS = ["template", "pria", "priaPanggilan", "wanita", "wanitaPanggilan",

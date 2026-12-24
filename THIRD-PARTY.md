@@ -39,9 +39,29 @@ mikesmithdesign/forever-lite (dilarang produk berbayar),
 andikaputradev/wedding-invitation + RonySaadeh/Wedding-INV (tanpa lisensi),
 kerenkok10/Weddingly-Free (MIT tapi overlap bahasa Editorial/Groove).
 
+Enam template Premium gelombang 2 (24 Des 2026): Garden Party, Royal
+Velvet, dan Tropical Bali ditulis original (riset GitHub tidak menemukan
+kandidat garden/velvet/Bali berlisensi bersih — pawiwahan Bali proprietary/
+tanpa LICENSE, ditolak). Tiga lainnya adaptasi bahasa desain dari repo MIT
+berikut (LICENSE diverifikasi dari file repo asal), dibangun ulang vanilla
+dengan struktur foto full-bleed Vow; tanpa foto/aset/musik asal:
+
+| Template Vow | Repo asal | Lisensi |
+|---|---|---|
+| Sakura Kyoto | https://github.com/naturalflavo/mobile-wedding-invitation (folder japan/) | MIT |
+| Mediterranean Coast | https://github.com/wyx-sg/wedding-invitation-skill (examples/style10-mediterranean.html) | MIT |
+| Vintage Gazette | https://github.com/wyx-sg/wedding-invitation-skill (examples/style07-newspaper.html) | MIT |
+
+Ditolak riset yang sama: winanda150/pawiwahan-theme-1 (lisensi komersial
+proprietary), parta99/pawiwahan + karthikrshet/wedding-invitation (Islamic
+Emerald, tanpa LICENSE), sakeenah-wedding/template (Apache-2.0 tapi visual
+dekat Mauve Romantis), nguyenhuugiatri/iphone-wedding-invitation (MIT tapi
+konsep novelty OS, bukan premium-elegan).
+
 Font dari Google Fonts (Great Vibes, Cormorant Infant, Cormorant, Archivo,
 Fraunces, Sacramento, Josefin Sans, Rouge Script, Raleway, Inter, Montserrat,
-Allura, Noto Serif KR, Playfair Display, Cormorant Garamond, Limelight) — SIL Open Font
+Allura, Noto Serif KR, Playfair Display, Cormorant Garamond, Limelight,
+Cinzel, Italiana, Marcellus) — SIL Open Font
 License, dimuat via CDN Google Fonts.
 
 Foto contoh template Premium (demo undangan saja; landing tanpa foto orang) dari Unsplash
@@ -51,7 +71,8 @@ photo-1519741497674-611481863552, photo-1583939003579-730e3918a45a,
 photo-1465495976277-4387d4b0b4c6, photo-1511285560929-80b456fea0bc,
 photo-1529634806980-85c3dd6d34ac, photo-1591604466107-ec97de577aff,
 photo-1469371670807-013ccf25f16a, photo-1519225421980-715cb0215aed,
-photo-1606800052052-a08af7148866, photo-1532712938310-34cb3982ef74.
+photo-1606800052052-a08af7148866, photo-1532712938310-34cb3982ef74, photo-1520854221256-17451cc331bf,
+photo-1522673607200-164d1b6ce486, photo-1587271407850-8d438ca9fdf2.
 Foto ini contoh/demo; undangan final memakai foto pasangan sendiri.
 
 ## Teks lisensi MIT (berlaku untuk semua repo di atas, dengan copyright

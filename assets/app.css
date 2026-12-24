@@ -301,3 +301,35 @@ input,textarea{border-radius:16px}
 .error{border-radius:20px}
 @media(prefers-reduced-motion:reduce){
   .blob,.mock-phone,.chip{animation:none}}
+
+/* Kartu katalog + swatch Premium gelombang 2 (gradien, tanpa foto orang) */
+.tpl-garden .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1.05;
+  background:radial-gradient(circle at 82% 12%,rgba(244,194,194,.8),transparent 45%),linear-gradient(160deg,#a8bf92,#5c7350 78%)}
+.tpl-velvet .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#f5e7cd;
+  font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.08em;font-size:32px;line-height:1.1;
+  background:radial-gradient(circle at 50% 0%,rgba(212,175,105,.45),transparent 55%),linear-gradient(170deg,#571c2e,#240a13 75%)}
+.tpl-bali .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:"Great Vibes",cursive;font-size:48px;line-height:1.05;
+  background:radial-gradient(ellipse at 88% 8%,rgba(242,212,146,.7),transparent 45%),linear-gradient(160deg,#4d8460,#23402c 78%)}
+.tpl-sakura .tpl-names{height:260px;align-items:end;justify-items:end;padding:22px;color:#9a5a68;text-align:right;
+  font-family:"Cormorant",Georgia,serif;letter-spacing:.1em;font-size:38px;line-height:1.05;
+  background:radial-gradient(circle at 14% 14%,rgba(243,198,207,.9),transparent 45%),linear-gradient(160deg,#fffdfd,#f6e3e7 80%)}
+.tpl-med .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#fff;
+  font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.06em;font-size:34px;line-height:1.08;
+  background:radial-gradient(circle at 84% 12%,rgba(240,168,104,.8),transparent 42%),linear-gradient(160deg,#2e7d9b,#17455c 78%)}
+.tpl-gazette .tpl-names{height:260px;align-items:end;justify-items:start;padding:22px;color:#33291d;
+  font-family:Georgia,serif;font-weight:700;text-transform:uppercase;font-size:34px;line-height:1.05;
+  background:repeating-linear-gradient(0deg,transparent 0 26px,rgba(51,41,29,.12) 26px 27px),linear-gradient(160deg,#f4ecd9,#e0d2ae 80%)}
+.sw-garden{background:linear-gradient(140deg,#f4c2c2 45%,#5c7350 45%)}
+.sw-velvet{background:linear-gradient(140deg,#571c2e 55%,#d4af69 55%)}
+.sw-bali{background:linear-gradient(140deg,#f2d492 35%,#2e5e3e 35%)}
+.sw-sakura{background:linear-gradient(140deg,#fffdfd 55%,#f3c6cf 55%);border:1px solid #f0d7dc}
+.sw-med{background:linear-gradient(140deg,#c96f4a 35%,#1f5f7a 35%)}
+.sw-gazette{background:linear-gradient(140deg,#f4ecd9 55%,#33291d 55%);border:1px solid #d8c9a3}
+
+/* View Transitions antar halaman (MPA), fallback cut di browser lama */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}}

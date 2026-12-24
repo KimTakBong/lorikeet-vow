@@ -88,12 +88,13 @@ assert.equal(validateFotos([{ key: "jahat", data: "/9j/AAAA" }]), null);
 assert.equal(validateFotos([{ key: "utama", data: "iVBORw0KGgo=" }]), null);
 assert.equal(validateFotos([{ key: "utama", data: "/9j/" + "A".repeat(600000) }]), null);
 assert.equal(validateFotos(Array.from({ length: 12 }, (_, i) => ({ key: "g" + (i % 8), data: "/9j/AAAA" }))), null);
-// Premium: 5 template kelompok premium.
-assert.equal(TEMPLATES.filter((t) => t[3] === "premium").length, 5);
+// Premium: 11 template kelompok premium, total katalog 20.
+assert.equal(TEMPLATES.filter((t) => t[3] === "premium").length, 11);
+assert.equal(TEMPLATES.length, 20);
 // Landing tanpa foto orang + smooth: nol unsplash, radius besar.
 const indexHtml = readFileSync("./index.html", "utf8");
 assert.ok(!indexHtml.includes("unsplash"), "landing tidak boleh foto orang");
 assert.ok(!appCss.includes("unsplash"), "kartu katalog tidak boleh foto orang");
 assert.ok(appCss.includes("border-radius:32px") && appCss.includes("border-radius:999px"));
 
-console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi, foto upload, section lagu, 5 premium, landing clean smooth`);
+console.log(`OK: encode-decode, escape, link penerima, ${TEMPLATE_IDS.length} template, musik YouTube, base clean-URL, slug+validasi, foto upload, section lagu, 11 premium/20 template, landing clean smooth`);
